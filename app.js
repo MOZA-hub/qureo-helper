@@ -411,7 +411,7 @@
       if (!solved) { if (!chapterOpen(ex.lvl)) bumpUsage(); sset('qh.solved.' + id, true); addHistory(id); }
       topStatus();
       var sol = '<h2 style="margin-top:18px">الحل</h2><pre>' + esc(ex.code) + '</pre>';
-      if (isPaid()) {
+      if (chapterOpen(ex.lvl)) {
         sol += '<h2>شرح سطر بسطر</h2><ol class="explain">' + ex.explain.map(function (p) {
           return '<li><code>' + esc(p[0]) + '</code><br>' + esc(p[1]) + '</li>';
         }).join('') + '</ol>';
