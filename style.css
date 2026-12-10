@@ -44,7 +44,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .ex-t{font-weight:700;margin:0 0 4px}
 .ex-m{font-size:12px;color:var(--ink3);margin:0}
 .hintbox{background:var(--teal-wash);border:1px solid rgba(115,168,154,.3);border-radius:var(--radius-sm);padding:12px;margin:12px 0 0}
-pre{background:#2b2321;color:#f3ece7;border-radius:var(--radius-sm);padding:14px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.7;direction:ltr;text-align:left;margin:10px 0}
+pre{background:#2b2321;color:#f3ece7;border-radius:var(--radius-sm);padding:14px;overflow-x:auto;overflow-y:visible;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:13px;line-height:1.7;direction:ltr;text-align:left;margin:10px 0;max-width:100%}
 ol.explain{margin:10px 0 0;padding-inline-start:22px}
 ol.explain li{margin-bottom:8px;font-size:14px}
 ol.explain code{font-family:var(--mono);background:var(--muted);padding:1px 5px;border-radius:5px;direction:ltr;display:inline-block;font-size:12px}
