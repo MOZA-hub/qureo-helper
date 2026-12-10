@@ -110,6 +110,7 @@
     var el = document.getElementById('topStatus');
     document.getElementById('planName').textContent = isPaid() ? 'مدفوعة' : 'مجانية';
     if (isPaid()) { el.className = 'pill paid'; el.textContent = 'مفعّلة ✓'; }
+    else if (VARIANT === 'paid') { el.className = 'pill'; el.textContent = 'مش مفعّلة'; }
     else { el.className = 'pill'; el.textContent = 'متبقي ' + Math.max(0, FREE_DAILY_LIMIT - usageToday()) + ' النهاردة'; }
   }
   function route() {
