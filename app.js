@@ -261,7 +261,7 @@
       }).join('') : '<p class="muted">مفيش تمرين بالكلمة دي في خطتك. جرّب كلمة تانية زي: تكرار، شرط، قائمة، دالة، أو غيّر الخطة.</p>',
       '</div>',
       (sget('qh.year', '') === 'bac') ? financeCard() : '',
-      (isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>النسخة المدفوعة 50ج</h3><p class="muted">النسخة المجانية فيها كل المستويات بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. المدفوعة: شرح سطر بسطر لكل تمرين، بدون حد يومي، وسجل بكل اللي فتحته.</p><button id="buyBtn" class="teal">شوف النسخة المدفوعة</button></div>',
+      (isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>النسخة المدفوعة 20ج</h3><p class="muted">النسخة المجانية فيها كل المستويات بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. المدفوعة: شرح سطر بسطر لكل تمرين، بدون حد يومي، وسجل بكل اللي فتحته.</p><button id="buyBtn" class="teal">شوف النسخة المدفوعة</button></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
       '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلم</button></div></div>'
     ].join('');
@@ -370,7 +370,7 @@
     var stage = document.getElementById('stage');
 
     if (lockedLevel) {
-      stage.innerHTML = '<div class="lock"><h3>التمرين ده في المستويات المدفوعة</h3><p class="muted">المستوى ' + ex.lvl + ' متاح في النسخة المدفوعة (50ج): كل المستويات + شرح سطر بسطر + بدون حد يومي.</p><button class="teal" id="goAct">شوف النسخة المدفوعة</button></div>';
+      stage.innerHTML = '<div class="lock"><h3>التمرين ده في المستويات المدفوعة</h3><p class="muted">المستوى ' + ex.lvl + ' متاح في النسخة المدفوعة (20ج): كل المستويات + شرح سطر بسطر + بدون حد يومي.</p><button class="teal" id="goAct">شوف النسخة المدفوعة</button></div>';
       document.getElementById('goAct').addEventListener('click', function () { location.href = PAID_URL; });
       return;
     }
@@ -410,16 +410,17 @@
     view.innerHTML = [
       '<div class="card">',
       '<h1>تفعيل النسخة المدفوعة</h1>',
-      '<p class="muted">حوّل 50ج للمعلم على فودافون كاش، وابعتها واتساب مع اسمك ورقمك، وهو هيبعتلك كود التفعيل.</p>',
+      '<p class="muted">حوّل 20ج للمعلم على فودافون كاش، وابعتها واتساب مع اسمك ورقمك، وهو هيبعتلك كود التفعيل.</p>',
       '<div class="row" style="margin:8px 0 4px"><button class="ghost" id="waBtn">كلّم المعلم على واتساب</button></div>',
       '<label for="code">كود التفعيل</label><input id="code" placeholder="QR-XXXX-XXXX" style="direction:ltr;text-align:left">',
+      '<p class="muted" style="margin-top:-4px">بعد ما تحوّل الـ20ج، هيوصلك الكود على واتساب — اكتبه هنا بالحروف الكبيرة أو الصغيرة، كله شغال.</p>',
       '<div class="row" style="margin-top:14px"><button id="actBtn">تفعيل</button></div>',
       '<p class="err" id="errBox" hidden></p>',
       isPaid() ? '<p class="ok">النسخة المدفوعة مفعّلة على الجهاز ده.</p>' : '',
       '</div>'
     ].join('');
     document.getElementById('waBtn').addEventListener('click', function () {
-      var txt = 'عايز أفعّل النسخة المدفوعة (50ج)\nالاسم: ' + (user ? user.name : '') + '\nالتليفون: ' + (user ? user.phone : '');
+      var txt = 'عايز أفعّل النسخة المدفوعة (20ج)\nالاسم: ' + (user ? user.name : '') + '\nالتليفون: ' + (user ? user.phone : '') + '\nهحوّل 20ج على فودافون كاش.';
       window.open('https://wa.me/' + TEACHER_PHONE + '?text=' + encodeURIComponent(txt), '_blank');
     });
     document.getElementById('actBtn').addEventListener('click', function () {
