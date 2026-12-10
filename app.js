@@ -261,10 +261,12 @@
     var planLevels = Math.min(Number(sget('qh.levels', 0)) || 42, chapterList().length || 42);
     var planLvls = plan.map(function (e) { return e.lvl; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
     var levelOpts = ['<option value="0">كل الفصول (' + plan.length + ' تمرين)</option>'].concat(
-      planLvls.map(function (k) {
-        var c = plan.filter(function (e) { return e.lvl === k; }).length;
+      chapterList().map(function (c) {
+        var k = c.n;
+        var cnt = plan.filter(function (e) { return e.lvl === k; }).length;
+        if (!cnt) return '<option value="' + k + '" disabled>الفصل ' + k + ' — ' + esc(c.title) + ' · تمارينه بتتنزل قريب</option>';
         var mark = chapterOpen(k) ? ' · مفتوح ✓' : ' · ' + PRICE_CHAPTER + 'ج';
-        return '<option value="' + k + '"' + (lvl === k ? ' selected' : '') + '>الفصل ' + k + ' — ' + levelName(k) + ' (' + c + ')' + mark + '</option>';
+        return '<option value="' + k + '"' + (lvl === k ? ' selected' : '') + '>الفصل ' + k + ' — ' + esc(c.title) + ' (' + cnt + ')' + mark + '</option>';
       })).join('');
 
     view.innerHTML = [
@@ -425,8 +427,13 @@
       } else {
         sol += '<div class="lock"><h3>شرح سطر بسطر للفصل ده بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">الفصل اللي تفتحه بيفتح شرح كل سطر فيه، وبدون حد يومي في تمارينه. أو افتح كل الفصول مرة واحدة بالباقة ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button class="teal" id="goAct3">فعّل الفصل ده</button><button class="ghost" id="goAct3b">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>';
       }
+      if (ex.preview) {
+        sol += '<h2>شكل الصفحة</h2><iframe id="pv" sandbox style="width:100%;height:240px;border:1px solid #e3d9d2;border-radius:12px;background:#fff"></iframe>';
+      }
       sol += '<div class="row" style="margin-top:14px"><button class="ghost" id="copyBtn">انسخ الكود</button></div>';
       document.getElementById('solBox').innerHTML = sol;
+      var pv = document.getElementById('pv');
+      if (pv) pv.srcdoc = ex.code;
       document.getElementById('showSol').disabled = true;
       var g = document.getElementById('goAct3');
       if (g) g.addEventListener('click', function () { sset('qh.actCh', ex.lvl); go('#/activate'); });
