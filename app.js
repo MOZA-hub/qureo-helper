@@ -252,7 +252,7 @@
       (sget('qh.year', '') === 'bac') ? financeCard() : '',
       (isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>النسخة المدفوعة 50ج</h3><p class="muted">النسخة المجانية فيها كل المستويات بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. المدفوعة: شرح سطر بسطر لكل تمرين، بدون حد يومي، وسجل بكل اللي فتحته.</p><button id="buyBtn" class="teal">شوف النسخة المدفوعة</button></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
-      '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلمة</button></div></div>'
+      '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلم</button></div></div>'
     ].join('');
 
     var qi = document.getElementById('q');
@@ -399,8 +399,8 @@
     view.innerHTML = [
       '<div class="card">',
       '<h1>تفعيل النسخة المدفوعة</h1>',
-      '<p class="muted">حوّلي 50ج للمعلمة على فودافون كاش، وابعتيها واتساب مع اسمك ورقمك، وهي هتبعتلك كود التفعيل.</p>',
-      '<div class="row" style="margin:8px 0 4px"><button class="ghost" id="waBtn">كلّم المعلمة على واتساب</button></div>',
+      '<p class="muted">حوّل 50ج للمعلم على فودافون كاش، وابعتها واتساب مع اسمك ورقمك، وهو هيبعتلك كود التفعيل.</p>',
+      '<div class="row" style="margin:8px 0 4px"><button class="ghost" id="waBtn">كلّم المعلم على واتساب</button></div>',
       '<label for="code">كود التفعيل</label><input id="code" placeholder="QR-XXXX-XXXX" style="direction:ltr;text-align:left">',
       '<div class="row" style="margin-top:14px"><button id="actBtn">تفعيل</button></div>',
       '<p class="err" id="errBox" hidden></p>',
@@ -408,7 +408,7 @@
       '</div>'
     ].join('');
     document.getElementById('waBtn').addEventListener('click', function () {
-      var txt = 'عايزة أفعّل النسخة المدفوعة (50ج)\nالاسم: ' + (user ? user.name : '') + '\nالتليفون: ' + (user ? user.phone : '');
+      var txt = 'عايز أفعّل النسخة المدفوعة (50ج)\nالاسم: ' + (user ? user.name : '') + '\nالتليفون: ' + (user ? user.phone : '');
       window.open('https://wa.me/' + TEACHER_PHONE + '?text=' + encodeURIComponent(txt), '_blank');
     });
     document.getElementById('actBtn').addEventListener('click', function () {
@@ -430,7 +430,7 @@
   function renderAdmin() {
     var unlocked = sget('qh.admin', false);
     if (!unlocked) {
-      view.innerHTML = '<div class="card"><h1>صفحة المعلمة</h1><label for="pin">كود المعلمة</label><input id="pin" inputmode="numeric" style="direction:ltr;text-align:left"><div class="row" style="margin-top:14px"><button id="pinBtn">دخول</button></div><p class="err" id="errBox" hidden></p></div>';
+      view.innerHTML = '<div class="card"><h1>صفحة المعلم</h1><label for="pin">كود المعلم</label><input id="pin" inputmode="numeric" style="direction:ltr;text-align:left"><div class="row" style="margin-top:14px"><button id="pinBtn">دخول</button></div><p class="err" id="errBox" hidden></p></div>';
       document.getElementById('pinBtn').addEventListener('click', function () {
         if (document.getElementById('pin').value.trim() === ADMIN_PIN) { sset('qh.admin', true); renderAdmin(); }
         else { var e = document.getElementById('errBox'); e.hidden = false; e.textContent = 'الكود غلط.'; }
@@ -440,10 +440,10 @@
     var students = sget('qh.students', []);
     view.innerHTML = [
       '<div class="card">',
-      '<h1>صفحة المعلمة</h1>',
-      '<p class="muted">اكتبي رقم تليفون الطالب عشان تطلعي كود التفعيل بتاعه. الكود مربوط برقمه، ومينفعش يشتغل مع رقم تاني.</p>',
+      '<h1>صفحة المعلم</h1>',
+      '<p class="muted">اكتب رقم تليفون الطالب عشان تطلع كود التفعيل بتاعه. الكود مربوط برقمه، ومينفعش يشتغل مع رقم تاني.</p>',
       '<label for="ph">رقم تليفون الطالب</label><input id="ph" inputmode="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:left">',
-      '<div class="row" style="margin-top:12px"><button id="genBtn">طلّعي الكود</button></div>',
+      '<div class="row" style="margin-top:12px"><button id="genBtn">طلّع الكود</button></div>',
       '<div id="out"></div>',
       '</div>',
       '<div class="card">',
