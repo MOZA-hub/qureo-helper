@@ -7,7 +7,7 @@
   var FREE_URL = window.QH_FREE_URL || 'index.html';
   var TEACHER_PHONE = '201276840850';
   var FREE_DAILY_LIMIT = 3;
-  var FREE_MAX_LEVEL = 4;
+  var FREE_MAX_LEVEL = 42;
   var YEARS = [
     { id: 'g10', name: 'أولى ثانوي' },
     { id: 'g11', name: 'تانية ثانوي' },
@@ -15,10 +15,15 @@
   ];
   function yearName(id) { for (var i = 0; i < YEARS.length; i++) if (YEARS[i].id === id) return YEARS[i].name; return ''; }
   function yearOf(lvl) {
-    if (lvl <= 2) return ['g10'];
-    if (lvl <= 4) return ['g10', 'g11'];
-    if (lvl === 5) return ['g11'];
-    return ['g11', 'bac'];
+    if (lvl <= 14) return ['g10'];
+    if (lvl <= 17) return ['g10', 'g11'];
+    if (lvl <= 28) return ['g11'];
+    if (lvl <= 31) return ['g11', 'bac'];
+    return ['bac'];
+  }
+  function levelName(n) {
+    var lv = (window.LEVELS || []).filter(function (x) { return x.n === n; })[0];
+    return lv ? lv.name : 'المستوى ' + n;
   }
   var ADMIN_PIN = '9045';
   var SECRET = ['Qu', 're0', '-mz', '2o6'].join('');
@@ -168,10 +173,11 @@
   function renderSetup() {
     var y = sget('qh.year', '');
     var n = Number(sget('qh.levels', 0)) || 0;
+    var targets = [10, 20, 30, 42];
     view.innerHTML = [
       '<div class="card">',
       '<h1>خطتك في التمارين</h1>',
-      '<p class="muted">اختار سنتك وعدد المستويات اللي عايز تخلصها، وهنرتب التمارين على كده.</p>',
+      '<p class="muted">المنهج 42 مستوى. اختار سنتك وكام مستوى عايز تخلص، وهنرتب التمارين على كده.</p>',
       '<h2>سنتك الدراسية</h2>',
       '<div class="grid" id="yearGrid">',
       YEARS.map(function (y2) {
@@ -179,9 +185,9 @@
       }).join(''),
       '</div>',
       '<h2 style="margin-top:18px">عايز تخلص كام مستوى؟</h2>',
-      '<div class="grid" id="lvlGrid">',
-      [1, 2, 3, 4, 5, 6].map(function (k) {
-        return '<button class="chip' + (n === k ? ' on' : '') + '" data-levels="' + k + '">' + k + ' مستوى<small>' + (k <= 2 ? 'أساسيات' : k <= 4 ? 'متوسط' : 'متقدم') + '</small></button>';
+      '<div class="grid">',
+      targets.map(function (k) {
+        return '<button class="chip' + (n === k ? ' on' : '') + '" data-levels="' + k + '">' + k + ' مستوى<small>' + (k === 42 ? 'كل المنهج' : 'من 42') + '</small></button>';
       }).join(''),
       '</div>',
       '<div class="row" style="margin-top:18px"><button id="startBtn">يلا نبدأ</button></div>',
@@ -199,7 +205,6 @@
       if (!sget('qh.year', '')) { err.hidden = false; err.textContent = 'اختار سنتك الأول.'; return; }
       if (!Number(sget('qh.levels', 0))) { err.hidden = false; err.textContent = 'اختار عدد المستويات.'; return; }
       go('#/home');
-      route();
     });
   }
 
@@ -212,43 +217,38 @@
     var done = solvedCount(plan);
     var hist = history();
     var histEx = hist.map(function (h) { return window.EXERCISES.filter(function (e) { return e.id === h.id; })[0]; }).filter(Boolean);
-    var planLevels = Number(sget('qh.levels', 0)) || 6;
+    var planLevels = Number(sget('qh.levels', 0)) || 42;
+    var levelOpts = ['<option value="0">كل المستويات (' + plan.length + ' تمرين)</option>'].concat(
+      Array.apply(null, Array(planLevels)).map(function (_, i) {
+        var k = i + 1;
+        var c = plan.filter(function (e) { return e.lvl === k; }).length;
+        return '<option value="' + k + '"' + (lvl === k ? ' selected' : '') + '>مستوى ' + k + ' — ' + levelName(k) + ' (' + c + ')</option>';
+      })).join('');
 
     view.innerHTML = [
       '<div class="card">',
       '<h1>أهلا ' + esc(user.name.split(' ')[0]) + '</h1>',
-      '<p class="muted">' + esc(yearName(sget('qh.year', ''))) + ' · ' + planLevels + ' مستويات · خلصت ' + done + ' من ' + plan.length + '</p>',
+      '<p class="muted">' + esc(yearName(sget('qh.year', ''))) + ' · خطة ' + planLevels + ' مستوى · خلصت ' + done + ' من ' + plan.length + '</p>',
       '<div style="height:8px;background:var(--muted);border-radius:99px;overflow:hidden;margin:6px 0 12px"><div style="height:100%;width:' + (plan.length ? Math.round(done * 100 / plan.length) : 0) + '%;background:var(--teal)"></div></div>',
       '<label for="q">وصف التمرين</label>',
       '<input id="q" placeholder="مثال: عايز أكرر 10 مرات / شرط لو الدرجة أكبر من 50" value="' + esc(q) + '">',
+      '<label for="lvlSel">المستوى</label>',
+      '<select id="lvlSel">' + levelOpts + '</select>',
       '<div class="row" style="margin-top:10px"><button id="searchBtn">دوّر</button><button id="clearBtn" class="ghost">مسح</button><button id="planBtn" class="ghost">تغيير الخطة</button></div>',
       '</div>',
-      '<div class="card">',
-      '<h2>المستويات</h2>',
-      '<div class="grid">',
-      Array.apply(null, Array(planLevels)).map(function (_, i) {
-        var n = i + 1;
-        var locked = !isPaid() && n > FREE_MAX_LEVEL;
-        return '<button class="chip' + (lvl === n ? ' on' : '') + '" data-lvl="' + n + '">المستوى ' + n +
-          '<small>' + (locked ? 'في النسخة المدفوعة' : levelName(n)) + '</small></button>';
-      }).join(''),
-      '</div>',
-      '<div class="row" style="margin-top:12px"><button class="ghost" id="allBtn">كل المستويات</button></div>',
-      '</div>',
       histEx.length ? '<div class="card"><h2>آخر تمارين فتحتها</h2><div class="grid">' +
-        histEx.map(function (ex) { return '<button class="chip" data-ex="' + ex.id + '">' + esc(ex.title) + '<small>المستوى ' + ex.lvl + '</small></button>'; }).join('') +
+        histEx.map(function (ex) { return '<button class="chip" data-ex="' + ex.id + '">' + esc(ex.title) + '<small>مستوى ' + ex.lvl + '</small></button>'; }).join('') +
         '</div></div>' : '',
       '<div class="card">',
       '<h2>' + (results.length ? results.length + ' تمرين' : 'مفيش نتيجة') + '</h2>',
       results.length ? results.map(function (ex) {
-        var locked = !isPaid() && ex.lvl > FREE_MAX_LEVEL;
         var ok = sget('qh.solved.' + ex.id, false);
         return '<button class="ex" data-ex="' + ex.id + '" style="width:100%;text-align:start">' +
-          '<p class="ex-t">' + esc(ex.title) + (ok ? ' <span class="badge">خلصته ✓</span>' : '') + (locked ? ' <span class="badge">مدفوع</span>' : '') + '</p>' +
-          '<p class="ex-m">المستوى ' + ex.lvl + ' · ' + esc(ex.tags.slice(0, 3).join(' · ')) + '</p></button>';
-      }).join('') : '<p class="muted">مفيش تمرين في خطتك بالكلمة دي. جرّب كلمة تانية زي: تكرار، شرط، قائمة، دالة، أو غيّر الخطة.</p>',
+          '<p class="ex-t">' + esc(ex.title) + (ok ? ' <span class="badge">خلصته ✓</span>' : '') + '</p>' +
+          '<p class="ex-m">مستوى ' + ex.lvl + ' · ' + esc(ex.tags.slice(0, 3).join(' · ')) + '</p></button>';
+      }).join('') : '<p class="muted">مفيش تمرين بالكلمة دي في خطتك. جرّب كلمة تانية زي: تكرار، شرط، قائمة، دالة، أو غيّر الخطة.</p>',
       '</div>',
-      (isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>النسخة المدفوعة 50ج</h3><p class="muted">كل المستويات، شرح سطر بسطر لكل تمرين، بدون حد يومي، وسجل بكل اللي فتحته.</p><button id="buyBtn" class="teal">شوف النسخة المدفوعة</button></div>',
+      (isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>النسخة المدفوعة 50ج</h3><p class="muted">النسخة المجانية فيها كل المستويات بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. المدفوعة: شرح سطر بسطر لكل تمرين، بدون حد يومي، وسجل بكل اللي فتحته.</p><button id="buyBtn" class="teal">شوف النسخة المدفوعة</button></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
       '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلمة</button></div></div>'
     ].join('');
@@ -256,32 +256,25 @@
     var qi = document.getElementById('q');
     document.getElementById('searchBtn').addEventListener('click', function () { sset('qh.q', qi.value); route(); });
     qi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { sset('qh.q', qi.value); route(); } });
+    document.getElementById('lvlSel').addEventListener('change', function (e) { sset('qh.lvl', Number(e.target.value)); route(); });
     document.getElementById('clearBtn').addEventListener('click', function () { sset('qh.q', ''); sset('qh.lvl', 0); route(); });
-    document.getElementById('allBtn').addEventListener('click', function () { sset('qh.lvl', 0); route(); });
     document.getElementById('planBtn').addEventListener('click', function () { go('#/setup'); });
     var buy = document.getElementById('buyBtn');
     if (buy) buy.addEventListener('click', function () { location.href = PAID_URL; });
     document.getElementById('editBtn').addEventListener('click', function () { go('#/register'); });
     document.getElementById('sendBtn').addEventListener('click', function () {
-      var txt = 'بيانات طالب جديد\nالاسم: ' + user.name + '\nالتليفون: ' + user.phone + '\nالجيميل: ' + user.email + '\nالسنة: ' + yearName(sget('qh.year', '')) + '\nعدد المستويات: ' + planLevels;
+      var txt = 'بيانات طالب جديد\nالاسم: ' + user.name + '\nالتليفون: ' + user.phone + '\nالجيميل: ' + user.email + '\nالسنة: ' + yearName(sget('qh.year', '')) + '\nخطة: ' + planLevels + ' مستوى';
       window.open('https://wa.me/' + TEACHER_PHONE + '?text=' + encodeURIComponent(txt), '_blank');
     });
     Array.prototype.forEach.call(view.querySelectorAll('[data-ex]'), function (b) {
       b.addEventListener('click', function () { go('#/ex/' + b.getAttribute('data-ex')); });
     });
-    Array.prototype.forEach.call(view.querySelectorAll('[data-lvl]'), function (b) {
-      b.addEventListener('click', function () { sset('qh.lvl', Number(b.getAttribute('data-lvl'))); route(); });
-    });
-  }
-
-  function levelName(n) {
-    return ['', 'أساسيات: طباعة ومتغيرات', 'شروط وإدخال', 'تكرار', 'قوائم', 'دوال وأرقام عشوائية', 'ألعاب وتصادم'][n] || '';
   }
 
   function renderExercise(id) {
     var ex = window.EXERCISES.filter(function (e) { return e.id === id; })[0];
     if (!ex) { view.innerHTML = '<div class="card"><h1>التمرين مش موجود</h1><p class="muted">ارجع للرئيسية واختار تمرين تاني.</p><button onclick="location.hash=\'#/home\'">الرئيسية</button></div>'; return; }
-    var lockedLevel = !isPaid() && ex.lvl > FREE_MAX_LEVEL;
+    var lockedLevel = false;
     var outOfQuota = !isPaid() && usageToday() >= FREE_DAILY_LIMIT;
     var solved = sget('qh.solved.' + id, false);
 
@@ -289,7 +282,7 @@
       '<div class="card">',
       '<div class="steps"><span class="on">التلميح</span><span>الحل</span><span>الشرح</span></div>',
       '<h1>' + esc(ex.title) + '</h1>',
-      '<p class="muted">المستوى ' + ex.lvl + ' · ' + esc(ex.tags.slice(0, 3).join(' · ')) + '</p>',
+      '<p class="muted">مستوى ' + ex.lvl + ' — ' + esc(levelName(ex.lvl)) + '</p>',
       '<div class="hintbox"><strong>تلميح:</strong> ' + esc(ex.hint) + '</div>',
       '<div id="stage"></div>',
       '</div>',

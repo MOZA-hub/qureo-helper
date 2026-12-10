@@ -1,261 +1,48 @@
-/* مكتبة التمارين: تلميح + كود + شرح سطر بسطر. كل الشرح بالعربي المصري. */
+window.LEVELS = [{"n": 1,"name": "الطباعة على الشاشة"},{"n": 2,"name": "المتغيرات"},{"n": 3,"name": "الأرقام والحساب"},{"n": 4,"name": "الطرح والقسمة"},{"n": 5,"name": "الإدخال من المستخدم"},{"n": 6,"name": "تحويل الإدخال لرقم"},{"n": 7,"name": "النصوص ودمجها"},{"n": 8,"name": "طول النص وحروفه"},{"n": 9,"name": "المقارنات"},{"n": 10,"name": "شرط if"},{"n": 11,"name": "else"},{"n": 12,"name": "else if"},{"n": 13,"name": "المنطق (و/أو)"},{"n": 14,"name": "تصحيح الأخطاء"},{"n": 15,"name": "for بعدد مرات"},{"n": 16,"name": "while بشرط"},{"n": 17,"name": "العداد"},{"n": 18,"name": "المجموع"},{"n": 19,"name": "الحلقات المتداخلة"},{"n": 20,"name": "العد التنازلي"},{"n": 21,"name": "القوائم"},{"n": 22,"name": "الفهرسة"},{"n": 23,"name": "اللف على القوائم"},{"n": 24,"name": "إضافة وحذف عناصر"},{"n": 25,"name": "أكبر وأصغر قيمة"},{"n": 26,"name": "البحث في قائمة"},{"n": 27,"name": "الترتيب البسيط"},{"n": 28,"name": "الدوال بدون باراميتر"},{"n": 29,"name": "الدوال بباراميتر"},{"n": 30,"name": "return"},{"n": 31,"name": "الكائنات"},{"n": 32,"name": "النصوص المتقدمة"},{"n": 33,"name": "أرقام عشوائية"},{"n": 34,"name": "المؤقتات"},{"n": 35,"name": "الحركة على الشاشة"},{"n": 36,"name": "التصادم"},{"n": 37,"name": "النقاط والمستويات"},{"n": 38,"name": "حالات اللعبة"},{"n": 39,"name": "المصفوفات ثنائية الأبعاد"},{"n": 40,"name": "معالجة الأخطاء"},{"n": 41,"name": "مشروع صغير كامل"},{"n": 42,"name": "مراجعة شاملة"}];
 window.EXERCISES = [
-  {
-    id: 'print', lvl: 1, title: 'طباعة رسالة على الشاشة', tags: ['طباعة','print','console','رسالة','اكتب','اطبع','cout','echo'],
-    hint: 'أي برنامج بيبدأ بإنه يطلّع حاجة على الشاشة. دور على أمر الطباعة في المنصة.',
-    code: 'console.log("مرحبا");',
-    explain: [
-      ['console.log', 'أمر الطباعة: أي حاجة بين القوسين هتظهر على الشاشة.'],
-      ['"مرحبا"', 'النص لازم يكون بين علامتي تنصيص، وإلا البرنامج يفكره اسم متغير.'],
-      [';', 'نقطة الفاصلة بتقفل السطر، خليها عادة في كل سطر.']
-    ]
-  },
-  {
-    id: 'vars', lvl: 1, title: 'متغير وياخد قيمة', tags: ['متغير','variables','let','اسم','سن','تخزين','قيمة'],
-    hint: 'المتغير زي الصندوق: بتديله اسم وتحط فيه قيمة، وبعدين تستخدم الاسم بدل القيمة.',
-    code: 'let name = "علي";\nlet age = 12;\nconsole.log(name);',
-    explain: [
-      ['let name', 'بنعمل صندوق جديد اسمه name.'],
-      ['= "علي"', 'بنحط جواه نص. النص بين علامات تنصيص.'],
-      ['let age = 12', 'صندوق تاني رقم، من غير علامات تنصيص.'],
-      ['console.log(name)', 'بنطبع اللي جوه الصندوق، مش كلمة name نفسها.']
-    ]
-  },
-  {
-    id: 'math', lvl: 1, title: 'حساب بسيط (جمع وضرب)', tags: ['حساب','جمع','ضرب','قسمة','طرح','+','*','مجموع','مساحة'],
-    hint: 'استخدم المعاملات الحسابية: + للجمع، - للطرح، * للضرب، / للقسمة. الناتج ينفع يتحط في متغير.',
-    code: 'let a = 5;\nlet b = 3;\nlet sum = a + b;\nconsole.log(sum);',
-    explain: [
-      ['a + b', 'البرنامج بيقرأ قيم a و b ويجمعهم.'],
-      ['let sum = ...', 'بنحفظ الناتج في متغير عشان نستخدمه بعدين.'],
-      ['console.log(sum)', 'بيطبع 8.']
-    ]
-  },
-  {
-    id: 'input', lvl: 2, title: 'تاخد قيمة من المستخدم', tags: ['input','ادخال','سؤال','prompt','يقرأ','اسم المستخدم','يدخل'],
-    hint: 'في إدخال من المستخدم بيرجّع نص دايمًا، حتى لو كتب أرقام. حوّله لرقم لو محتاج تحسب.',
-    code: 'let name = prompt("اسمك إيه؟");\nconsole.log("أهلا " + name);',
-    explain: [
-      ['prompt(...)', 'بيفتح خانة المستخدم يكتب فيها، واللي يكتبه بيرجع للبرنامج.'],
-      ['let name = ...', 'بنخزن اللي كتبه في متغير.'],
-      ['"أهلا " + name', 'علامة + بين نصين بتلزقهم ورا بعض.']
-    ]
-  },
-  {
-    id: 'inputnum', lvl: 2, title: 'تحويل الإدخال لرقم', tags: ['number','تحويل','رقم','parseInt','ادخال رقم','حساب من المستخدم'],
-    hint: 'الإدخال بيرجع نص، فلو هتحسب بيه لازم تحوّله لرقم الأول.',
-    code: 'let x = Number(prompt("اكتب رقم"));\nconsole.log(x + 10);',
-    explain: [
-      ['Number(...)', 'بيحوّل النص لرقم حقيقي.'],
-      ['x + 10', 'دلوقتي الجمع حساب مش لزق نصوص.'],
-      ['لو نسيت التحويل', 'هتلاقي الناتج 510 بدل 15، لأن "5" نص.']
-    ]
-  },
-  {
-    id: 'if', lvl: 2, title: 'شرط: لو كذا اعمل كذا', tags: ['شرط','if','لو','اكبر','اصغر','مقارنة','else'],
-    hint: 'الشرط بيتكتب بين قوسين، واللي يحصل جوه الأقواس المعقوفة. زوّد else للحالة العكسية.',
-    code: 'let age = 12;\nif (age >= 18) {\n  console.log("كبير");\n} else {\n  console.log("صغير");\n}',
-    explain: [
-      ['if (age >= 18)', 'بنسأل: هل age أكبر من أو يساوي 18؟'],
-      ['{ ... }', 'الأقواس المعقوفة فيها الكود اللي بيتنفذ لو الشرط صح.'],
-      ['else', 'الكود اللي بيتنفذ لو الشرط غلط.'],
-      ['>=', 'أكبر من أو يساوي. متساوية لوحدها = بتخزن، == بتقارن.']
-    ]
-  },
-  {
-    id: 'elseif', lvl: 3, title: 'أكتر من شرط (else if)', tags: ['else if','درجة','تقدير','اكتر من شرط','مرتبة','grade'],
-    hint: 'الترتيب مهم: ابدأ بأصعب شرط (أعلى رقم) وانزل. لو بدأت بالسهل هيمسك كل الحالات.',
-    code: 'let score = 85;\nif (score >= 90) {\n  console.log("ممتاز");\n} else if (score >= 75) {\n  console.log("جيد جدا");\n} else {\n  console.log("حاول تاني");\n}',
-    explain: [
-      ['score >= 90', 'أول شرط بيتشيك الأول.'],
-      ['else if (score >= 75)', 'بيتشيك بس لو اللي قبله غلط.'],
-      ['else', 'لو كل الشروط غلط.'],
-      ['85', 'بيطبع "جيد جدا" لأن 85 مش >= 90 لكن >= 75.']
-    ]
-  },
-  {
-    id: 'andor', lvl: 3, title: 'شرطين مع بعض (و / أو)', tags: ['and','or','&&','||','و','او','شرطين','مع بعض'],
-    hint: '&& معناها لازم الاتنين صح. || معناها يكفي واحد صح. استخدم الأقواس لو الشرط طويل.',
-    code: 'let age = 20;\nlet hasCard = true;\nif (age >= 18 && hasCard) {\n  console.log("ينفع يدخل");\n}',
-    explain: [
-      ['age >= 18 && hasCard', 'الاتنين لازم يكونوا صح.'],
-      ['||', 'بدلها لو عايز يكفي واحد بس.'],
-      ['true / false', 'قيم منطقية، من غير علامات تنصيص.']
-    ]
-  },
-  {
-    id: 'for', lvl: 3, title: 'تكرار عدد مرات معروف (for)', tags: ['for','تكرار','loop','repeat','10 مرات','حلقة','عد'],
-    hint: 'الـ for فيه تلات حاجات: من فين تبدأ، لحد إمتى، وكل مرة تزيد كام.',
-    code: 'for (let i = 1; i <= 10; i++) {\n  console.log(i);\n}',
-    explain: [
-      ['let i = 1', 'العداد بيبدأ من 1.'],
-      ['i <= 10', 'لفضل يكرر طول ما الشرط صح.'],
-      ['i++', 'كل لفة بيزيد 1 (نفس i = i + 1).'],
-      ['console.log(i)', 'بيطبع 1 لحد 10.']
-    ]
-  },
-  {
-    id: 'while', lvl: 3, title: 'تكرار لحد ما يحصل حاجة (while)', tags: ['while','تكرار','لحد','loop','عداد','مش معروف'],
-    hint: 'لو مش عارف عدد اللفات، استخدم while. مهم تزوّد العداد جوه الحلقة وإلا هتلف للأبد.',
-    code: 'let n = 1;\nwhile (n <= 5) {\n  console.log(n);\n  n = n + 1;\n}',
-    explain: [
-      ['while (n <= 5)', 'بيفضل يلف طول ما الشرط صح.'],
-      ['n = n + 1', 'من غير السطر ده الحلقة مش هتخلص.'],
-      ['الفرق عن for', 'for لما تعرف العدد، while لما تعرف الشرط بس.']
-    ]
-  },
-  {
-    id: 'count', lvl: 3, title: 'عدّ وإحصاء (عداد)', tags: ['عداد','عد','count','كام مرة','احسب','sum','مجموع'],
-    hint: 'اعمل متغير بيساوي صفر قبل الحلقة، وزوّد عليه جوه الحلقة.',
-    code: 'let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total = total + i;\n}\nconsole.log(total);',
-    explain: [
-      ['let total = 0', 'العداد بيبدأ من صفر.'],
-      ['total = total + i', 'كل لفة بنضيف الرقم الحالي.'],
-      ['console.log(total)', 'بيطبع 15.']
-    ]
-  },
-  {
-    id: 'nested', lvl: 4, title: 'حلقة جوه حلقة (مربعات ونجوم)', tags: ['nested','حلقة جوه حلقة','مربع','نجوم','مثلث','صفوف','**'],
-    hint: 'الحلقة الخارجية للصفوف، والداخلية للنجوم في كل صف. عشان ينزل سطر جديد اطبع نص فاضي.',
-    code: 'for (let row = 1; row <= 3; row++) {\n  let line = "";\n  for (let col = 1; col <= 3; col++) {\n    line = line + "*";\n  }\n  console.log(line);\n}',
-    explain: [
-      ['row', 'الحلقة الخارجية: عدد الصفوف.'],
-      ['line = ""', 'بنبدأ الصف فاضي.'],
-      ['الحلقة الداخلية', 'بتضيف 3 نجوم في نفس الصف.'],
-      ['console.log(line)', 'بعد ما الصف يخلص بنطبعه مرة واحدة.']
-    ]
-  },
-  {
-    id: 'array', lvl: 4, title: 'قائمة (مصفوفة) وقراءة عناصرها', tags: ['array','قائمة','مصفوفة','list','عناصر','index','فهرس'],
-    hint: 'القائمة بين أقواس مربعة، والعدّ بيبدأ من صفر مش واحد.',
-    code: 'let fruits = ["تفاح", "موز", "عنب"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);',
-    explain: [
-      ['[ ... ]', 'الأقواس المربعة معناها قائمة.'],
-      ['fruits[0]', 'أول عنصر. الفهرس بيبدأ من صفر.'],
-      ['fruits.length', 'عدد العناصر = 3.']
-    ]
-  },
-  {
-    id: 'arrayloop', lvl: 4, title: 'لف على كل عناصر القائمة', tags: ['for each','لف على القائمة','foreach','كل عنصر','array loop'],
-    hint: 'استخدم for مع length، أو forEach اللي بيديك العنصر جاهز.',
-    code: 'let fruits = ["تفاح", "موز", "عنب"];\nfor (let i = 0; i < fruits.length; i++) {\n  console.log(fruits[i]);\n}',
-    explain: [
-      ['i < fruits.length', 'بنلف بعدد العناصر، وخلي بالك من < مش <='],
-      ['fruits[i]', 'العنصر اللي دوره في اللفة دي.'],
-      ['النتيجة', 'كل اسم فاكهة في سطر.']
-    ]
-  },
-  {
-    id: 'push', lvl: 4, title: 'تزويد عنصر جديد للقائمة', tags: ['push','اضافة','زود','add','قائمة جديدة'],
-    hint: 'push بتضيف في آخر القائمة وبتزيد length لوحدها.',
-    code: 'let tasks = [];\ntasks.push("مذاكرة");\ntasks.push("تمرين");\nconsole.log(tasks);',
-    explain: [
-      ['[]', 'قائمة فاضية في الأول.'],
-      ['push("مذاكرة")', 'بيضيف العنصر في الآخر.'],
-      ['console.log(tasks)', 'بيطبع القائمة كلها.']
-    ]
-  },
-  {
-    id: 'func', lvl: 5, title: 'دالة (function) بتعمل شغل', tags: ['function','دالة','داله','method','استدعاء'],
-    hint: 'الدالة كود ليه اسم، بتكتبه مرة وبتستخدمه كتير. لازم تستدعيها بأسمها عشان تشتغل.',
-    code: 'function greet(name) {\n  console.log("أهلا " + name);\n}\ngreet("سارة");',
-    explain: [
-      ['function greet(name)', 'بنعرّف دالة اسمها greet وبتاخد باراميتر name.'],
-      ['{ ... }', 'جسم الدالة: الكود اللي هيشتغل وقت الاستدعاء.'],
-      ['greet("سارة")', 'الاستدعاء. من غيره الدالة مش بتشتغل خالص.']
-    ]
-  },
-  {
-    id: 'return', lvl: 5, title: 'دالة بترجّع قيمة (return)', tags: ['return','ترجع','ناتج','دالة بترجع','sum'],
-    hint: 'return بتطلع الناتج برة الدالة، وأي كود بعدها جواها مش بيتنفذ.',
-    code: 'function add(a, b) {\n  return a + b;\n}\nlet result = add(2, 3);\nconsole.log(result);',
-    explain: [
-      ['return a + b', 'الدالة بترجّع الناتج للمكان اللي استدعاها.'],
-      ['let result = add(2,3)', 'بنستقبل الناتج في متغير.'],
-      ['console.log(result)', 'بيطبع 5.']
-    ]
-  },
-  {
-    id: 'random', lvl: 5, title: 'رقم عشوائي (نرد أو اختيار)', tags: ['random','عشوائي','نرد','dice','Math.random','اختيار'],
-    hint: 'Math.random بيدي رقم من 0 لأقل من 1. اضربه في عدد الاحتمالات وقرّبه لتحت.',
-    code: 'let dice = Math.floor(Math.random() * 6) + 1;\nconsole.log(dice);',
-    explain: [
-      ['Math.random()', 'رقم عشري من 0 لأقل من 1.'],
-      ['* 6', 'بيبقى من 0 لأقل من 6.'],
-      ['Math.floor', 'بيقرّب لتحت: 0 لحد 5.'],
-      ['+ 1', 'عشان النرد يبقى من 1 لـ 6.']
-    ]
-  },
-  {
-    id: 'timer', lvl: 5, title: 'حركة كل فترة (setInterval)', tags: ['timer','setinterval','حركة','كل ثانية','انيميشن','وقت'],
-    hint: 'الكود جوه setInterval بيتنفذ كل عدد من المللي ثانية. 1000 مللي = ثانية.',
-    code: 'let x = 0;\nsetInterval(function () {\n  x = x + 5;\n  console.log(x);\n}, 1000);',
-    explain: [
-      ['setInterval', 'بيشغّل الكود بشكل متكرر.'],
-      ['}, 1000)', 'الرقم بعد القوس هو الفاصل بالمللي ثانية.'],
-      ['x = x + 5', 'كل ثانية الحركة بتزيد 5.']
-    ]
-  },
-  {
-    id: 'string', lvl: 4, title: 'شغل على النصوص (طول ودمج)', tags: ['string','نص','length','concat','دمج','طول النص'],
-    hint: 'النص بيتعامل معاه كأنه قائمة حروف: length للطول و + للدمج.',
-    code: 'let word = "برمجة";\nconsole.log(word.length);\nconsole.log("أنا بحب " + word);',
-    explain: [
-      ['word.length', 'عدد الحروف.'],
-      ['+', 'دمج نصين.'],
-      ['الفاصلة', 'لو دمجت نص مع رقم، لازم تحوّل الرقم الأول.']
-    ]
-  },
-  {
-    id: 'object', lvl: 5, title: 'كائن (object) بخصائص', tags: ['object','كائن','خصائص','key','value','بيانات'],
-    hint: 'الـ object بيجمع بيانات ليها أسماء: اسم: قيمة، بين أقواس معقوفة.',
-    code: 'let student = { name: "منى", age: 13 };\nconsole.log(student.name);',
-    explain: [
-      ['{ name: "منى" }', 'كل خاصية اسمها وبعدها نقطتين والقيمة.'],
-      ['student.name', 'بنقرأ الخاصية بالنقطة.'],
-      ['student["name"]', 'نفس الحاجة بطريقة تانية.']
-    ]
-  },
-  {
-    id: 'game', lvl: 6, title: 'نقاط في لعبة (score)', tags: ['score','نقاط','لعبة','game','نقطة','يزود'],
-    hint: 'خزّن النقاط في متغير برة الحلقة، وزوّد عليه لما اللاعب يعمل الصح.',
-    code: 'let score = 0;\nfunction winPoint() {\n  score = score + 1;\n  console.log("نقاطك: " + score);\n}\nwinPoint();\nwinPoint();',
-    explain: [
-      ['let score = 0', 'النقاط بتبدأ صفر.'],
-      ['score = score + 1', 'كل نقطة بتزيد واحد.'],
-      ['الدالة', 'عشان متكررش نفس السطور كل مرة.']
-    ]
-  },
-  {
-    id: 'collision', lvl: 6, title: 'تصادم بسيط (اصطدام)', tags: ['collision','تصادم','اصطدام','لمس','hit','مسافة'],
-    hint: 'أسهل طريقة: قارن المسافة بين الاتنين. لو المسافة أصغر من الحجم يبقى حصل تصادم.',
-    code: 'let ballX = 50;\nlet playerX = 55;\nif (Math.abs(ballX - playerX) < 20) {\n  console.log("حصل تصادم");\n}',
-    explain: [
-      ['Math.abs', 'بيشيل الإشارة السالبة عشان الفرق يبقى موجب.'],
-      ['< 20', 'أقل من مجموع نصفي الحجم = لامسين.'],
-      ['الشرط', 'بيتغير كل لفة لو الحركة بتتحدث.']
-    ]
-  },
-  {
-    id: 'debug', lvl: 2, title: 'الكود مش شغال؟ جرب ده', tags: ['خطأ','error','مش شغال','debug','غلط','تصحيح'],
-    hint: 'أغلب الأخطاء: قوس ناقص، علامة تنصيص ناقصة، أو == بدل =، أو متغير متكتب غلط.',
-    code: 'let x = 5;\nif (x == 5) {\n  console.log("تمام");\n}',
-    explain: [
-      ['=', 'بتخزن قيمة.'],
-      ['==', 'بتقارن قيمة.'],
-      ['الأقواس', 'كل قوس فتح لازم يقابله قفل.'],
-      ['اسم المتغير', 'حساس للحروف الكبيرة والصغيرة.']
-    ]
-  },
-  {
-    id: 'list', lvl: 4, title: 'أكبر وأصغر رقم في قائمة', tags: ['max','min','اكبر','اصغر','اقصى','قائمة ارقام'],
-    hint: 'ابدأ بافتراض إن أول عنصر هو الأكبر، ولف على الباقي وبدّله لو لقيت أكبر.',
-    code: 'let nums = [4, 9, 2, 7];\nlet max = nums[0];\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] > max) {\n    max = nums[i];\n  }\n}\nconsole.log(max);',
-    explain: [
-      ['let max = nums[0]', 'نقطة بداية: أول عنصر.'],
-      ['for من 1', 'لأننا بدأنا بأول عنصر مش محتاجين نعيده.'],
-      ['if (nums[i] > max)', 'لو لقينا أكبر بنستبدل.'],
-      ['console.log(max)', 'بيطبع 9.']
-    ]
-  }
+  {id:'l01-print', lvl:1, title:'اطبع رسالة على الشاشة', tags:['طباعة','print','console','رسالة'], hint:'أي برنامج بيبدأ بإنه يطلّع حاجة على الشاشة. دور على أمر الطباعة.', code:'console.log("مرحبا");', explain:[['console.log','أمر الطباعة.'],['"مرحبا"','النص بين علامتي تنصيص.'],[';','بتقفل السطر.']]},
+  {id:'l01-print2', lvl:1, title:'اطبع أكتر من سطر', tags:['طباعة','سطور','console'], hint:'كل أمر طباعة بيكتب سطر جديد لوحده.', code:'console.log("اسمي علي");\nconsole.log("عمري 15");', explain:[['السطر الأول','بيطبع جملة.'],['السطر التاني','بينزل سطر جديد لوحده.']]},
+  {id:'l02-var', lvl:2, title:'متغير وياخد قيمة', tags:['متغير','let','تخزين','قيمة'], hint:'المتغير صندوق: اسم، وجواه قيمة.', code:'let name = "علي";\nconsole.log(name);', explain:[['let name','بنعمل صندوق اسمه name.'],['= "علي"','بنحط جواه نص.'],['console.log(name)','بنطبع اللي جواه.']]},
+  {id:'l02-var2', lvl:2, title:'تغيير قيمة متغير', tags:['متغير','تغيير','تحديث'], hint:'تقدر تحط قيمة جديدة في نفس المتغير في أي وقت.', code:'let score = 0;\nscore = 10;\nconsole.log(score);', explain:[['let score = 0','القيمة الأولية.'],['score = 10','القيمة اتغيرت.'],['console.log','بيطبع 10.']]},
+  {id:'l03-math', lvl:3, title:'جمع وضرب', tags:['حساب','جمع','ضرب','+','*'], hint:'+ للجمع، * للضرب.', code:'let a = 5;\nlet b = 3;\nconsole.log(a + b);\nconsole.log(a * b);', explain:[['a + b','الجمع = 8.'],['a * b','الضرب = 15.'],['الطباعة','كل ناتج في سطر.']]},
+  {id:'l04-math2', lvl:4, title:'طرح وقسمة', tags:['طرح','قسمة','-','/'], hint:'- للطرح، / للقسمة.', code:'let total = 20;\nlet people = 4;\nconsole.log(total - 5);\nconsole.log(total / people);', explain:[['total - 5','15.'],['total / people','5.'],['القسمة','لو الناتج كسر بيظهر بكسره.']]},
+  {id:'l05-input', lvl:5, title:'تاخد اسم من المستخدم', tags:['input','prompt','ادخال','سؤال'], hint:'prompt بيفتح خانة المستخدم يكتب فيها.', code:'let name = prompt("اسمك إيه؟");\nconsole.log("أهلا " + name);', explain:[['prompt','بيسأل المستخدم.'],['let name','بيخزن الرد.'],['+ name','بيلزق النصين.']]},
+  {id:'l06-number', lvl:6, title:'تحويل الإدخال لرقم', tags:['Number','تحويل','رقم','parseInt'], hint:'الإدخال بيرجع نص، حوّله لرقم قبل الحساب.', code:'let x = Number(prompt("اكتب رقم"));\nconsole.log(x + 10);', explain:[['Number(...)','بيحوّل النص لرقم.'],['x + 10','جمع حسابي مش لزق.'],['لو نسيت','هتجمع نصوص.']]},
+  {id:'l07-string', lvl:7, title:'دمج النصوص', tags:['نص','دمج','+','string'], hint:'+ بين نصين بتلزقهم.', code:'let first = "محمد";\nlet last = "علي";\nconsole.log(first + " " + last);', explain:[['first + last','لزق الاسمين.'],['" "','مسافة بينهم.'],['النتيجة','محمد علي.']]},
+  {id:'l08-strlen', lvl:8, title:'طول النص', tags:['length','طول','نص'], hint:'length بترجع عدد الحروف.', code:'let word = "برمجة";\nconsole.log(word.length);', explain:[['word.length','عدد الحروف = 5.'],['العد','بيبدأ من 1 هنا مش صفر.'],['الاستخدام','مفيد في التحقق من طول كلمة السر.']]},
+  {id:'l09-compare', lvl:9, title:'المقارنة بين رقمين', tags:['مقارنة','==','>','<','اكبر'], hint:'== بتقارن، = بتخزن. خلي بالك من الفرق.', code:'let a = 7;\nlet b = 10;\nconsole.log(a > b);\nconsole.log(a == b);', explain:[['a > b','غلط false.'],['a == b','غلط false.'],['الطباعة','بتطلع true أو false.']]},
+  {id:'l10-if', lvl:10, title:'أول شرط if', tags:['if','شرط','لو'], hint:'الشرط بين قوسين، والكود بين أقواس معقوفة.', code:'let age = 15;\nif (age >= 18) {\n  console.log("كبير");\n}', explain:[['if (age >= 18)','بنسأل هل أكبر من 18.'],['{ }','الكود اللي بيتنفذ لو الشرط صح.'],['لو الشرط غلط','مفيش حاجة بتتنفذ.']]},
+  {id:'l11-else', lvl:11, title:'if و else', tags:['else','شرط','غير كده'], hint:'else معناها: لو الشرط غلط اعمل ده.', code:'let age = 15;\nif (age >= 18) {\n  console.log("كبير");\n} else {\n  console.log("صغير");\n}', explain:[['if','الحالة الأولى.'],['else','الحالة العكسية.'],['واحد بس','من الاتنين هيتنفذ.']]},
+  {id:'l12-elseif', lvl:12, title:'أكتر من شرط', tags:['else if','درجة','تقدير'], hint:'ابدأ بأعلى رقم وانزل، الترتيب مهم.', code:'let score = 85;\nif (score >= 90) {\n  console.log("ممتاز");\n} else if (score >= 75) {\n  console.log("جيد");\n} else {\n  console.log("حاول تاني");\n}', explain:[['أول شرط','90 أو أكتر.'],['else if','بس لو اللي قبله غلط.'],['else','الباقي.'],['85','بيطبع جيد.']]},
+  {id:'l13-logic', lvl:13, title:'شرطين مع بعض', tags:['&&','||','and','or','منطق'], hint:'&& لازم الاتنين صح، || يكفي واحد.', code:'let age = 20;\nlet hasCard = true;\nif (age >= 18 && hasCard) {\n  console.log("ينفع");\n}', explain:[['&&','و: الاتنين لازم صح.'],['||','أو: يكفي واحد.'],['true/false','قيم منطقية.']]},
+  {id:'l14-debug', lvl:14, title:'الكود مش شغال؟', tags:['خطأ','debug','تصحيح','error'], hint:'أغلب الأخطاء: قوس ناقص، علامة تنصيص ناقصة، أو = بدل ==.', code:'let x = 5;\nif (x == 5) {\n  console.log("تمام");\n}', explain:[['=','بتخزن.'],['==','بتقارن.'],['الأقواس','كل فتح له قفل.'],['الأسماء','حساسة لحالة الحروف.']]},
+  {id:'l15-for', lvl:15, title:'for: تكرار بعدد معروف', tags:['for','تكرار','loop'], hint:'for فيه: من فين تبدأ، لحد إمتى، وتزيد كام.', code:'for (let i = 1; i <= 10; i++) {\n  console.log(i);\n}', explain:[['let i = 1','البداية.'],['i <= 10','الشرط.'],['i++','زيادة 1 كل لفة.'],['الناتج','1 لحد 10.']]},
+  {id:'l15-for2', lvl:15, title:'for بخطوة كبيرة', tags:['for','خطوة','تكرار'], hint:'i += 2 بتزود 2 كل لفة.', code:'for (let i = 0; i <= 10; i += 2) {\n  console.log(i);\n}', explain:[['i += 2','زيادة 2.'],['الناتج','0 2 4 6 8 10.'],['الفكرة','الخطوة بتحدد عدد اللفات.']]},
+  {id:'l16-while', lvl:16, title:'while: تكرار بشرط', tags:['while','تكرار','شرط'], hint:'مهم تزوّد العداد جوه الحلقة وإلا هتلف للأبد.', code:'let n = 1;\nwhile (n <= 5) {\n  console.log(n);\n  n = n + 1;\n}', explain:[['while','بيفضل يلف طول ما الشرط صح.'],['n = n + 1','من غير السطر ده الحلقة مش تخلص.'],['الفرق عن for','for لما تعرف العدد.']]},
+  {id:'l17-counter', lvl:17, title:'عداد بيعد', tags:['عداد','count','عد'], hint:'متغير برة الحلقة وزوّد عليه جواها.', code:'let count = 0;\nfor (let i = 1; i <= 5; i++) {\n  count = count + 1;\n}\nconsole.log(count);', explain:[['count = 0','البداية.'],['count + 1','كل لفة بتزيد.'],['الناتج','5.']]},
+  {id:'l18-sum', lvl:18, title:'مجموع الأرقام', tags:['مجموع','sum','جمع'], hint:'نفس فكرة العداد بس بتجمع الرقم نفسه مش 1.', code:'let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total = total + i;\n}\nconsole.log(total);', explain:[['total + i','بنضيف الرقم الحالي.'],['النتيجة','15.'],['الاستخدام','مجموع درجات مثلًا.']]},
+  {id:'l19-nested', lvl:19, title:'حلقة جوه حلقة', tags:['nested','متداخل','مربع','نجوم'], hint:'الخارجية للصفوف والداخلية للنجوم.', code:'for (let row = 1; row <= 3; row++) {\n  let line = "";\n  for (let col = 1; col <= 3; col++) {\n    line = line + "*";\n  }\n  console.log(line);\n}', explain:[['row','الصفوف.'],['line = ""','صف فاضي.'],['الداخلية','بتضيف 3 نجوم.'],['الطباعة','بعد ما الصف يخلص.']]},
+  {id:'l20-countdown', lvl:20, title:'عد تنازلي', tags:['عد تنازلي','countdown','--'], hint:'i-- بتنقص 1 كل لفة.', code:'for (let i = 5; i >= 1; i--) {\n  console.log(i);\n}\nconsole.log("انطلق!");', explain:[['i--','نقصان.'],['i >= 1','الشرط.'],['بعد الحلقة','بنطبع رسالة.']]},
+  {id:'l21-array', lvl:21, title:'قائمة (مصفوفة)', tags:['array','قائمة','مصفوفة'], hint:'القائمة بين أقواس مربعة، والفهرس بيبدأ من صفر.', code:'let fruits = ["تفاح", "موز", "عنب"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);', explain:[['[ ]','قائمة.'],['fruits[0]','أول عنصر.'],['length','عدد العناصر.']]},
+  {id:'l22-index', lvl:22, title:'تغيير عنصر بالفهرس', tags:['فهرس','index','تغيير','قائمة'], hint:'بتكتب على المكان بالفهرس: list[1] = قيمة.', code:'let nums = [10, 20, 30];\nnums[1] = 99;\nconsole.log(nums);', explain:[['nums[1]','العنصر التاني.'],['= 99','استبدلناه.'],['الفهرس','من صفر.']]},
+  {id:'l23-foreach', lvl:23, title:'لف على كل عناصر القائمة', tags:['for each','لف','قائمة','length'], hint:'for مع length، وخلي بالك من < مش <=.', code:'let fruits = ["تفاح", "موز", "عنب"];\nfor (let i = 0; i < fruits.length; i++) {\n  console.log(fruits[i]);\n}', explain:[['i < length','آخر فهرس = length - 1.'],['fruits[i]','عنصر كل لفة.'],['النتيجة','كل فاكهة في سطر.']]},
+  {id:'l24-push', lvl:24, title:'إضافة وحذف عناصر', tags:['push','pop','اضافة','حذف'], hint:'push بتضيف في الآخر، pop بتشيل من الآخر.', code:'let tasks = [];\ntasks.push("مذاكرة");\ntasks.push("تمرين");\ntasks.pop();\nconsole.log(tasks);', explain:[['push','إضافة في الآخر.'],['pop','حذف من الآخر.'],['النتيجة','["مذاكرة"].']]},
+  {id:'l25-max', lvl:25, title:'أكبر وأصغر قيمة', tags:['max','min','اكبر','اصغر'], hint:'ابدأ بأول عنصر ولف على الباقي وقارن.', code:'let nums = [4, 9, 2, 7];\nlet max = nums[0];\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] > max) max = nums[i];\n}\nconsole.log(max);', explain:[['max = nums[0]','افتراض البداية.'],['for من 1','تخطينا الأول.'],['if >','لو لقينا أكبر نستبدل.'],['الناتج','9.']]},
+  {id:'l26-search', lvl:26, title:'البحث في قائمة', tags:['بحث','search','indexOf','find'], hint:'لف وقارن، أو استخدم indexOf بترجع مكان العنصر أو -1.', code:'let names = ["علي", "منى", "سارة"];\nlet pos = names.indexOf("منى");\nconsole.log(pos);', explain:[['indexOf','بيرجع الفهرس.'],['-1','معناها مش موجود.'],['الاستخدام','للتحقق من وجود عنصر.']]},
+  {id:'l27-sort', lvl:27, title:'ترتيب القائمة', tags:['sort','ترتيب','قائمة'], hint:'sort بترتب نصيًا؛ للأرقام لازم دالة مقارنة.', code:'let nums = [4, 9, 2, 7];\nnums.sort(function (a, b) { return a - b; });\nconsole.log(nums);', explain:[['sort','بترتب في المكان.'],['a - b','تصاعدي.'],['b - a','تنازلي.']]},
+  {id:'l28-func', lvl:28, title:'أول دالة', tags:['function','دالة','استدعاء'], hint:'الدالة كود ليه اسم، لازم تستدعيها عشان تشتغل.', code:'function greet() {\n  console.log("أهلا");\n}\ngreet();\ngreet();', explain:[['function greet','تعريف الدالة.'],['{ }','جسمها.'],['greet()','الاستدعاء — شغلها مرتين.']]},
+  {id:'l29-param', lvl:29, title:'دالة بباراميتر', tags:['باراميتر','param','دالة','وسيط'], hint:'الباراميتر قيمة بتوصل للدالة وقت الاستدعاء.', code:'function greet(name) {\n  console.log("أهلا " + name);\n}\ngreet("سارة");\ngreet("علي");', explain:[['name','باراميتر.'],['greet("سارة")','بنمرر قيمة.'],['الفايدة','دالة واحدة لأي اسم.']]},
+  {id:'l30-return', lvl:30, title:'دالة بترجّع قيمة', tags:['return','ناتج','دالة'], hint:'return بتطلع الناتج برة الدالة.', code:'function add(a, b) {\n  return a + b;\n}\nlet result = add(2, 3);\nconsole.log(result);', explain:[['return','بيرجع الناتج.'],['let result','بنستقبل الناتج.'],['بعد return','أي كود مش بيتنفذ.']]},
+  {id:'l31-object', lvl:31, title:'كائن بخصائص', tags:['object','كائن','خصائص'], hint:'الكائن بيجمع بيانات بأسماء.', code:'let student = { name: "منى", age: 13 };\nconsole.log(student.name);\nstudent.age = 14;', explain:[['{ }','كائن.'],['name: "منى"','خاصية وقيمتها.'],['student.name','القراءة بالنقطة.'],['التعديل','بنفس الطريقة.']]},
+  {id:'l32-string2', lvl:32, title:'شغل على النصوص', tags:['نص','toUpperCase','substring','شغل نصوص'], hint:'فيه دوال جاهزة للنصوص: تحويل لحروف كبيرة، تقطيع، بحث.', code:'let word = "programming";\nconsole.log(word.toUpperCase());\nconsole.log(word.substring(0, 3));', explain:[['toUpperCase','حروف كبيرة.'],['substring(0,3)','أول 3 حروف.'],['العد','من صفر.']]},
+  {id:'l33-random', lvl:33, title:'رقم عشوائي', tags:['random','عشوائي','Math.random','نرد'], hint:'Math.random من 0 لأقل من 1، اضربه في عدد الاحتمالات.', code:'let dice = Math.floor(Math.random() * 6) + 1;\nconsole.log(dice);', explain:[['Math.random()','كسر عشوائي.'],['* 6','من 0 لـ5.'],['Math.floor','تقريب لتحت.'],['+ 1','من 1 لـ6.']]},
+  {id:'l34-timer', lvl:34, title:'حركة كل فترة', tags:['setInterval','مؤقت','حركة','كل ثانية'], hint:'setInterval بيشغّل الكود كل عدد مللي ثانية (1000 = ثانية).', code:'let x = 0;\nsetInterval(function () {\n  x = x + 5;\n  console.log(x);\n}, 1000);', explain:[['setInterval','تكرار بالوقت.'],['}, 1000)','الفاصل بالمللي ثانية.'],['x = x + 5','الحركة بتزيد.']]},
+  {id:'l35-move', lvl:35, title:'تحريك عنصر على الشاشة', tags:['حركة','position','move','انيميشن'], hint:'غيّر مكان العنصر كل لفة: x بيزيد، ولو خرج من الشاشة رجّعه.', code:'let x = 0;\nfunction move() {\n  x = x + 5;\n  if (x > 300) x = 0;\n}\nsetInterval(move, 50);', explain:[['x','مكان العنصر.'],['x + 5','بيتحرك.'],['if (x > 300)','حد الشاشة.'],['setInterval','كل 50 مللي.']]},
+  {id:'l36-hit', lvl:36, title:'تصادم بين عنصرين', tags:['تصادم','collision','Math.abs','لمس'], hint:'قارن المسافة بين الاتنين؛ لو صغيرة يبقى حصل تصادم.', code:'let ballX = 50;\nlet playerX = 55;\nif (Math.abs(ballX - playerX) < 20) {\n  console.log("تصادم");\n}', explain:[['Math.abs','بيشيل السالب.'],['< 20','قريبين كفاية.'],['الشرط','بيتشيك كل لفة.']]},
+  {id:'l37-score', lvl:37, title:'نقاط ومستويات', tags:['score','نقاط','مستوى','لعبة'], hint:'خزّن النقاط برة الحلقة، وزوّد المستوى عند رقم معين.', code:'let score = 0;\nfunction winPoint() {\n  score = score + 1;\n  if (score % 10 === 0) console.log("مستوى جديد");\n}', explain:[['score','النقاط.'],['score + 1','نقطة جديدة.'],['% 10','باقي القسمة: كل 10 نقاط.'],['===','مقارنة دقيقة.']]},
+  {id:'l38-state', lvl:38, title:'حالات اللعبة', tags:['state','حالة','menu','game over'], hint:'متغير للحالة، وشرط بيحدد إيه اللي بيحصل في كل حالة.', code:'let state = "menu";\nfunction start() {\n  state = "playing";\n}\nif (state === "menu") {\n  console.log("اضغط ابدأ");\n}', explain:[['state','حالة اللعبة.'],['===','مقارنة نص.'],['الفايدة','بتنظم انتقالات اللعبة.']]},
+  {id:'l39-grid', lvl:39, title:'مصفوفة ثنائية (شبكة)', tags:['2d','شبكة','مصفوفة','grid'], hint:'قائمة جواها قوائم: الحلقة الخارجية للصفوف والداخلية للأعمدة.', code:'let grid = [\n  [1, 2, 3],\n  [4, 5, 6]\n];\nconsole.log(grid[1][2]);\nconsole.log(grid.length);', explain:[['[ [ ] ]','قوائم جوه قائمة.'],['grid[1][2]','صف 1 عمود 2 = 6.'],['length','عدد الصفوف = 2.']]},
+  {id:'l40-errors', lvl:40, title:'معالجة الأخطاء', tags:['try','catch','error','اخطاء'], hint:'try/catch بيمسك الخطأ بدل ما البرنامج يقف.', code:'try {\n  let x = undefinedVar + 1;\n} catch (e) {\n  console.log("حصل خطأ: " + e.message);\n}', explain:[['try','الكود اللي ممكن يفشل.'],['catch','بيتنفذ لو حصل خطأ.'],['e.message','وصف الخطأ.']]},
+  {id:'l41-project', lvl:41, title:'مشروع صغير كامل', tags:['مشروع','لعبة تخمين','while','random'], hint:'اجمع اللي اتعلمته: رقم عشوائي + حلقة + شرط + عداد محاولات.', code:'let secret = Math.floor(Math.random() * 10) + 1;\nlet tries = 0;\nlet guess = 0;\nwhile (guess !== secret) {\n  guess = Number(prompt("خمّن من 1 لـ10"));\n  tries = tries + 1;\n}\nconsole.log("خمنت في " + tries + " محاولة");', explain:[['secret','الرقم السري.'],['while','لفضل يسأل لحد ما يصيب.'],['tries','عداد المحاولات.'],['!==','مش متساوي.']]},
+  {id:'l42-review', lvl:42, title:'مراجعة شاملة', tags:['مراجعة','كل حاجة','دالة','قائمة','شرط'], hint:'أي تمرين كبير = دالة + قائمة + حلقة + شرط. فككه لأجزاء صغيرة.', code:'function average(nums) {\n  let total = 0;\n  for (let i = 0; i < nums.length; i++) {\n    total = total + nums[i];\n  }\n  return total / nums.length;\n}\nconsole.log(average([10, 20, 30]));', explain:[['average(nums)','دالة بتاخد قائمة.'],['for','بنجمع العناصر.'],['return','بنرجع المتوسط.'],['الناتج','20.']]}
 ];
