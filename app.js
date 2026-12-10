@@ -219,9 +219,9 @@
     var hist = history();
     var histEx = hist.map(function (h) { return window.EXERCISES.filter(function (e) { return e.id === h.id; })[0]; }).filter(Boolean);
     var planLevels = Number(sget('qh.levels', 0)) || 42;
+    var planLvls = plan.map(function (e) { return e.lvl; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
     var levelOpts = ['<option value="0">كل المستويات (' + plan.length + ' تمرين)</option>'].concat(
-      Array.apply(null, Array(planLevels)).map(function (_, i) {
-        var k = i + 1;
+      planLvls.map(function (k) {
         var c = plan.filter(function (e) { return e.lvl === k; }).length;
         return '<option value="' + k + '"' + (lvl === k ? ' selected' : '') + '>مستوى ' + k + ' — ' + levelName(k) + ' (' + c + ')</option>';
       })).join('');
