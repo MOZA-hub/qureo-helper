@@ -118,7 +118,7 @@
     if (!user && h !== '#/admin') { renderRegister(); return; }
     if (h === '#/register') return renderRegister(true);
     if (h === '#/setup') return renderSetup();
-    if (h === '#/finance') return renderFinance();
+    if (h === '#/finance') { if (sget('qh.year', '') !== 'bac') { location.hash = '#/home'; return renderHome(); } return renderFinance(); }
     if (!sget('qh.year', '') || !Number(sget('qh.levels', 0))) return renderSetup();
     if (h === '#/activate') return renderActivate();
     if (VARIANT === 'paid' && !isPaid() && h !== '#/admin') return renderActivate();
