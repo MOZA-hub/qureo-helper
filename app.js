@@ -121,6 +121,8 @@
     return renderHome();
   }
 
+  function go(h) { if (location.hash !== h) { location.hash = h; } route(); }
+
   function renderRegister(edit) {
     view.innerHTML = [
       '<div class="card">',
@@ -147,7 +149,7 @@
       list = list.filter(function (s) { return digits(s.phone) !== digits(phone); });
       list.push({ name: name, phone: phone, email: email, at: Date.now() });
       sset('qh.students', list);
-      location.hash = '#/home';
+      go('#/home');
     });
   }
 
@@ -196,7 +198,7 @@
       var err = document.getElementById('errBox');
       if (!sget('qh.year', '')) { err.hidden = false; err.textContent = 'اختار سنتك الأول.'; return; }
       if (!Number(sget('qh.levels', 0))) { err.hidden = false; err.textContent = 'اختار عدد المستويات.'; return; }
-      location.hash = '#/home';
+      go('#/home');
       route();
     });
   }
@@ -256,16 +258,16 @@
     qi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { sset('qh.q', qi.value); route(); } });
     document.getElementById('clearBtn').addEventListener('click', function () { sset('qh.q', ''); sset('qh.lvl', 0); route(); });
     document.getElementById('allBtn').addEventListener('click', function () { sset('qh.lvl', 0); route(); });
-    document.getElementById('planBtn').addEventListener('click', function () { location.hash = '#/setup'; });
+    document.getElementById('planBtn').addEventListener('click', function () { go('#/setup'); });
     var buy = document.getElementById('buyBtn');
     if (buy) buy.addEventListener('click', function () { location.href = PAID_URL; });
-    document.getElementById('editBtn').addEventListener('click', function () { location.hash = '#/register'; });
+    document.getElementById('editBtn').addEventListener('click', function () { go('#/register'); });
     document.getElementById('sendBtn').addEventListener('click', function () {
       var txt = 'بيانات طالب جديد\nالاسم: ' + user.name + '\nالتليفون: ' + user.phone + '\nالجيميل: ' + user.email + '\nالسنة: ' + yearName(sget('qh.year', '')) + '\nعدد المستويات: ' + planLevels;
       window.open('https://wa.me/' + TEACHER_PHONE + '?text=' + encodeURIComponent(txt), '_blank');
     });
     Array.prototype.forEach.call(view.querySelectorAll('[data-ex]'), function (b) {
-      b.addEventListener('click', function () { location.hash = '#/ex/' + b.getAttribute('data-ex'); });
+      b.addEventListener('click', function () { go('#/ex/' + b.getAttribute('data-ex')); });
     });
     Array.prototype.forEach.call(view.querySelectorAll('[data-lvl]'), function (b) {
       b.addEventListener('click', function () { sset('qh.lvl', Number(b.getAttribute('data-lvl'))); route(); });
@@ -357,7 +359,7 @@
         plan = { paid: true, code: expected, at: Date.now() };
         sset('qh.plan', plan);
         toast('اتفعّلت ✓');
-        location.hash = '#/home';
+        go('#/home');
       } else {
         err.hidden = false;
         err.textContent = 'الكود مش صح. اتأكد إنه متبعت على نفس رقم التليفون اللي سجلت بيه.';
@@ -402,6 +404,7 @@
   }
 
   window.addEventListener('hashchange', route);
+  window.__route = route;
   route();
 
   if ('serviceWorker' in navigator) {
