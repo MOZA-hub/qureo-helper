@@ -21,9 +21,13 @@
     if (lvl <= 31) return ['g11', 'bac'];
     return ['bac'];
   }
+  function curYear() { return sget('qh.year', '') || 'g10'; }
   function levelName(n) {
-    var lv = (window.LEVELS || []).filter(function (x) { return x.n === n; })[0];
-    return lv ? lv.name : 'الفصل ' + n;
+    var list = ((window.CHAPTERS || {})[curYear()]) || [];
+    var lv = list.filter(function (x) { return x.n === n; })[0];
+    if (lv) return lv.title;
+    var old = (window.LEVELS || []).filter(function (x) { return x.n === n; })[0];
+    return old ? old.name : 'الفصل ' + n;
   }
   var ADMIN_PIN = '9045';
   var SECRET = ['Qu', 're0', '-mz', '2o6'].join('');
@@ -74,18 +78,21 @@
   if (!unlocked.chapters) unlocked.chapters = {};
   function saveUnlocked() { sset('qh.unlocked', unlocked); }
   function hasBundle() { return !!unlocked.bundle; }
-  function chapterOpen(n) { return hasBundle() || !!(unlocked.chapters && unlocked.chapters[n]); }
+  function chapterOpen(n) { return hasBundle() || !!(unlocked.chapters && unlocked.chapters[curYear() + '-' + n]); }
   function isPaid() { return hasBundle() || Object.keys(unlocked.chapters).length > 0; }
-  function chapterList() {
+  function chapterList(year) {
+    var y = year || curYear();
+    var list = ((window.CHAPTERS || {})[y]) || [];
+    if (list.length) return list.map(function (c) { return { n: c.n, title: c.title, kind: c.kind }; });
     var seen = {}, out = [];
-    (window.EXERCISES || []).forEach(function (e) { if (!seen[e.lvl]) { seen[e.lvl] = 1; out.push({ n: e.lvl, title: levelName(e.lvl) }); } });
+    (window.EXERCISES || []).forEach(function (e) { if (e.year === y && !seen[e.lvl]) { seen[e.lvl] = 1; out.push({ n: e.lvl, title: levelName(e.lvl) }); } });
     out.sort(function (a, b) { return a.n - b.n; });
     return out;
   }
   function findChapterCode(phone, code) {
     var list = chapterList();
     for (var i = 0; i < list.length; i++) {
-      if (normCode(makeCode(phone, 'ch' + list[i].n)) === normCode(code)) return list[i].n;
+      if (normCode(makeCode(phone, 'ch' + curYear() + '-' + list[i].n)) === normCode(code)) return list[i].n;
     }
     return 0;
   }
@@ -184,7 +191,7 @@
   function planEx() {
     var y = sget('qh.year', ''), n = Number(sget('qh.levels', 0)) || 0;
     return window.EXERCISES.filter(function (ex) {
-      return yearOf(ex.lvl).indexOf(y) !== -1 && (!n || ex.lvl <= n);
+      return ex.year === y && (!n || ex.lvl <= n);
     }).sort(function (a, b) { return a.lvl - b.lvl; });
   }
   function solvedCount(list) {
@@ -195,7 +202,7 @@
 
   function yearLevelCount(y) {
     var seen = {};
-    (window.EXERCISES || []).forEach(function (ex) { if (yearOf(ex.lvl).indexOf(y) !== -1) seen[ex.lvl] = 1; });
+    (window.EXERCISES || []).forEach(function (ex) { if (ex.year === y) seen[ex.lvl] = 1; });
     return Object.keys(seen).length;
   }
   function renderSetup() {
@@ -443,8 +450,9 @@
     var parts = [];
     if (hasBundle()) parts.push('الباقة الكاملة');
     Object.keys(unlocked.chapters).sort(function (a, b) { return a - b; }).forEach(function (n) {
-      var d = unlocked.chapters[n].at ? new Date(unlocked.chapters[n].at) : null;
-      parts.push('الفصل ' + n + (d ? ' (' + d.toLocaleDateString('ar-EG') + ')' : ''));
+      var rec = unlocked.chapters[n] || {};
+      var d = rec.at ? new Date(rec.at) : null;
+      parts.push('الفصل ' + String(n).split('-').pop() + (d ? ' (' + d.toLocaleDateString('ar-EG') + ')' : ''));
     });
     return parts.join(' · ');
   }
@@ -497,7 +505,7 @@
       }
       var n = findChapterCode(phone, val);
       if (n) {
-        unlocked.chapters[n] = { code: makeCode(phone, 'ch' + n), at: Date.now() };
+        unlocked.chapters[curYear() + '-' + n] = { code: makeCode(phone, 'ch' + curYear() + '-' + n), at: Date.now() };
         saveUnlocked(); topStatus();
         toast('الفصل ' + n + ' اتفعّل ✓');
         go('#/home');
