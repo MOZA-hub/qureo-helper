@@ -118,6 +118,7 @@
     if (!user && h !== '#/admin') { renderRegister(); return; }
     if (h === '#/register') return renderRegister(true);
     if (h === '#/setup') return renderSetup();
+    if (h === '#/finance') return renderFinance();
     if (!sget('qh.year', '') || !Number(sget('qh.levels', 0))) return renderSetup();
     if (h === '#/activate') return renderActivate();
     if (VARIANT === 'paid' && !isPaid() && h !== '#/admin') return renderActivate();
@@ -248,6 +249,7 @@
           '<p class="ex-m">مستوى ' + ex.lvl + ' · ' + esc(ex.tags.slice(0, 3).join(' · ')) + '</p></button>';
       }).join('') : '<p class="muted">مفيش تمرين بالكلمة دي في خطتك. جرّب كلمة تانية زي: تكرار، شرط، قائمة، دالة، أو غيّر الخطة.</p>',
       '</div>',
+      (sget('qh.year', '') === 'bac') ? financeCard() : '',
       (isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>النسخة المدفوعة 50ج</h3><p class="muted">النسخة المجانية فيها كل المستويات بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. المدفوعة: شرح سطر بسطر لكل تمرين، بدون حد يومي، وسجل بكل اللي فتحته.</p><button id="buyBtn" class="teal">شوف النسخة المدفوعة</button></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
       '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلمة</button></div></div>'
@@ -268,6 +270,71 @@
     });
     Array.prototype.forEach.call(view.querySelectorAll('[data-ex]'), function (b) {
       b.addEventListener('click', function () { go('#/ex/' + b.getAttribute('data-ex')); });
+    });
+    var fin = document.getElementById('finBtn');
+    if (fin) fin.addEventListener('click', function () { go('#/finance'); });
+  }
+
+  function finDone() { return sget('qh.fin', {}); }
+
+  function financeCard() {
+    var lessons = window.FINANCE || [];
+    var done = finDone();
+    var n = Object.keys(done).length;
+    return '<div class="card"><h2>الثقافة المالية</h2>' +
+      '<p class="muted">' + lessons.length + ' درس قصير و' + lessons.reduce(function (a, l) { return a + l.quiz.length; }, 0) + ' سؤال تدريب. خلصت ' + n + ' من ' + lessons.length + ' دروس.</p>' +
+      '<button id="finBtn" class="teal">افتح دروس الثقافة المالية</button></div>';
+  }
+
+  function renderFinance() {
+    var lessons = window.FINANCE || [];
+    var done = finDone();
+    view.innerHTML = [
+      '<div class="card">',
+      '<h1>الثقافة المالية</h1>',
+      '<p class="muted">دروس قصيرة بالعربي المصري، وبعد كل درس أسئلة تدريب. جاوب وشوف التصحيح والسبب.</p>',
+      '<p class="muted">خلصت ' + Object.keys(done).length + ' من ' + lessons.length + ' دروس.</p>',
+      '</div>',
+      lessons.map(function (l, idx) {
+        var d = done[l.id];
+        return '<div class="card" id="les-' + l.id + '">' +
+          '<h2>' + (idx + 1) + '. ' + esc(l.title) + (d ? ' <span class="badge">خلصته ✓</span>' : '') + '</h2>' +
+          '<ul style="padding-inline-start:20px;margin:0 0 10px">' + l.points.map(function (p) { return '<li style="margin-bottom:6px">' + esc(p) + '</li>'; }).join('') + '</ul>' +
+          l.quiz.map(function (q, qi) {
+            return '<div class="quiz" data-lesson="' + l.id + '" data-q="' + qi + '" style="margin-top:12px;border-top:1px solid var(--hair);padding-top:10px">' +
+              '<p style="font-weight:600;margin:0 0 8px">' + esc(q.q) + '</p>' +
+              q.o.map(function (opt, oi) {
+                return '<button class="opt" data-lesson="' + l.id + '" data-q="' + qi + '" data-o="' + oi + '" style="width:100%;text-align:start;margin-bottom:6px;background:#fff;color:var(--ink);border:1px solid var(--hair)">' + esc(opt) + '</button>';
+              }).join('') +
+              '<p class="why" id="why-' + l.id + '-' + qi + '" hidden style="font-size:13px;margin:6px 0 0"></p>' +
+              '</div>';
+          }).join('') +
+          '</div>';
+      }).join(''),
+      '<div class="row"><button class="ghost" id="finBack">رجوع</button></div>'
+    ].join('');
+
+    var fb = document.getElementById('finBack');
+    if (fb) fb.addEventListener('click', function () { go('#/home'); });
+    Array.prototype.forEach.call(view.querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () {
+        var lid = b.getAttribute('data-lesson'), qi = b.getAttribute('data-q'), oi = Number(b.getAttribute('data-o'));
+        var les = lessons.filter(function (x) { return x.id === lid; })[0];
+        var q = les.quiz[Number(qi)];
+        var box = document.getElementById('why-' + lid + '-' + qi);
+        var group = view.querySelectorAll('.opt[data-lesson="' + lid + '"][data-q="' + qi + '"]');
+        Array.prototype.forEach.call(group, function (g) {
+          g.disabled = true;
+          var go2 = Number(g.getAttribute('data-o'));
+          if (go2 === q.a) { g.style.borderColor = 'var(--teal)'; g.style.background = 'var(--teal-wash)'; }
+          else if (go2 === oi) { g.style.borderColor = 'var(--red)'; g.style.color = 'var(--red)'; }
+        });
+        box.hidden = false;
+        box.textContent = (oi === q.a ? 'صح. ' : 'غلط. الإجابة الصح: ' + q.o[q.a] + '. ') + q.why;
+        box.style.color = oi === q.a ? '#3f6d60' : 'var(--red)';
+        var cur = finDone();
+        if (!cur[lid]) { cur[lid] = true; sset('qh.fin', cur); }
+      });
     });
   }
 
