@@ -172,10 +172,19 @@
     return c;
   }
 
+  function yearLevelCount(y) {
+    var seen = {};
+    (window.EXERCISES || []).forEach(function (ex) { if (yearOf(ex.lvl).indexOf(y) !== -1) seen[ex.lvl] = 1; });
+    return Object.keys(seen).length;
+  }
   function renderSetup() {
     var y = sget('qh.year', '');
     var n = Number(sget('qh.levels', 0)) || 0;
     var targets = [10, 20, 30, 42];
+    var avail = y ? yearLevelCount(y) : 0;
+    var capNote = (y && n && avail && n > avail)
+      ? '<p class="muted" id="capNote">سنة ' + yearName(y) + ' فيها ' + avail + ' مستوى بس، فهتشتغل على الـ' + avail + ' كلهم.</p>'
+      : '';
     view.innerHTML = [
       '<div class="card">',
       '<h1>خطتك في التمارين</h1>',
@@ -192,6 +201,7 @@
         return '<button class="chip' + (n === k ? ' on' : '') + '" data-levels="' + k + '">' + k + ' مستوى<small>' + (k === 42 ? 'كل المنهج' : 'من 42') + '</small></button>';
       }).join(''),
       '</div>',
+      capNote,
       '<div class="row" style="margin-top:18px"><button id="startBtn">يلا نبدأ</button></div>',
       '<p class="err" id="errBox" hidden></p>',
       '</div>'
