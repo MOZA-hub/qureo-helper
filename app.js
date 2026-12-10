@@ -108,7 +108,7 @@
     else { el.className = 'pill'; el.textContent = 'متبقي ' + Math.max(0, FREE_DAILY_LIMIT - usageToday()) + ' النهاردة'; }
   }
   function route() {
-    var h = (location.hash || '#/home').replace(/^#/, '');
+    var h = location.hash || '#/home';
     topStatus();
     if (!user && h !== '#/admin') { renderRegister(); return; }
     if (h === '#/register') return renderRegister(true);
