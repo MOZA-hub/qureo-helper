@@ -258,7 +258,7 @@
     var done = solvedCount(plan);
     var hist = history();
     var histEx = hist.map(function (h) { return window.EXERCISES.filter(function (e) { return e.id === h.id; })[0]; }).filter(Boolean);
-    var planLevels = Number(sget('qh.levels', 0)) || 42;
+    var planLevels = Math.min(Number(sget('qh.levels', 0)) || 42, chapterList().length || 42);
     var planLvls = plan.map(function (e) { return e.lvl; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
     var levelOpts = ['<option value="0">كل الفصول (' + plan.length + ' تمرين)</option>'].concat(
       planLvls.map(function (k) {
