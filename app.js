@@ -3,7 +3,7 @@
   'use strict';
 
   var VARIANT = (window.APP_VARIANT === 'paid' || /(\?|&)v=paid/.test(location.search)) ? 'paid' : 'free';
-  var FREE_ALL = !!window.APP_FREE_ALL;
+  var FREE_TRIAL = !!window.APP_FREE_TRIAL;
   var PAID_URL = window.QH_PAID_URL || 'paid.html';
   var FREE_URL = window.QH_FREE_URL || 'index.html';
   var TEACHER_PHONE = '201276840850';
@@ -81,8 +81,9 @@
   if (!unlocked || typeof unlocked !== 'object') unlocked = { chapters: {}, bundle: null };
   if (!unlocked.chapters) unlocked.chapters = {};
   function saveUnlocked() { sset('qh.unlocked', unlocked); }
+  function masterCode(phone) { return makeCode(phone, 'master'); }
   function hasBundle() { return !!unlocked.bundle; }
-  function chapterOpen(n) { return FREE_ALL || hasBundle() || !!(unlocked.chapters && unlocked.chapters[curYear() + '-' + n]); }
+  function chapterOpen(n) { return FREE_TRIAL || hasBundle() || !!(unlocked.chapters && unlocked.chapters[curYear() + '-' + n]); }
   function isPaid() { return hasBundle() || Object.keys(unlocked.chapters).length > 0; }
   function chapterList(year) {
     var y = year || curYear();
@@ -138,9 +139,8 @@
   var view = document.getElementById('view');
   function topStatus() {
     var el = document.getElementById('topStatus');
-    document.getElementById('planName').textContent = FREE_ALL ? 'مجانية بالكامل' : (hasBundle() ? 'باقة' : (isPaid() ? 'فصول مفتوحة' : 'مجانية'));
-    if (FREE_ALL) { el.className = 'pill paid'; el.textContent = 'كله مجاني ✓'; }
-    else if (hasBundle()) { el.className = 'pill paid'; el.textContent = 'الباقة ✓'; }
+    document.getElementById('planName').textContent = hasBundle() ? 'باقة' : (isPaid() ? 'فصول مفتوحة' : 'مجانية');
+    if (hasBundle()) { el.className = 'pill paid'; el.textContent = 'الباقة ✓'; }
     else if (isPaid()) { el.className = 'pill paid'; el.textContent = 'مفتوح ✓'; }
     else if (VARIANT === 'paid') { el.className = 'pill'; el.textContent = 'مش مفعّلة'; }
     else { el.className = 'pill'; el.textContent = 'متبقي ' + Math.max(0, FREE_DAILY_LIMIT - usageToday()) + ' النهاردة'; }
@@ -154,9 +154,9 @@
     if (h === '#/setup') return renderSetup();
     if (h === '#/finance') { if (!hasFinanceYear(sget('qh.year', ''))) { location.hash = '#/home'; return renderHome(); } return renderFinance(); }
     if (!sget('qh.year', '') || !Number(sget('qh.levels', 0))) return renderSetup();
-    if (h === '#/activate' || h === '#/activate-all') { if (FREE_ALL) return renderHome(); if (h === '#/activate-all') return renderActivate(true); return renderActivate(false); }
-    if (VARIANT === 'paid' && !isPaid() && !FREE_ALL && h !== '#/admin') return renderActivate();
-    if (h === '#/admin') { if (FREE_ALL) return renderHome(); return renderAdmin(); }
+    if (h === '#/activate' || h === '#/activate-all') { if (FREE_TRIAL) return renderHome(); if (h === '#/activate-all') return renderActivate(true); return renderActivate(false); }
+    if (VARIANT === 'paid' && !isPaid() && !FREE_TRIAL && h !== '#/admin') return renderActivate();
+    if (h === '#/admin') { if (FREE_TRIAL) return renderHome(); return renderAdmin(); }
     if (h.indexOf('#/ex/') === 0) return renderExercise(h.slice(5));
     return renderHome();
   }
@@ -270,7 +270,7 @@
         var k = c.n;
         var cnt = plan.filter(function (e) { return e.lvl === k; }).length;
         if (!cnt) return '<option value="' + k + '" disabled>الفصل ' + k + ' — ' + esc(c.title) + ' · تمارينه بتتنزل قريب</option>';
-        var mark = FREE_ALL ? '' : (chapterOpen(k) ? ' · مفتوح ✓' : ' · ' + PRICE_CHAPTER + 'ج');
+        var mark = FREE_TRIAL ? '' : (chapterOpen(k) ? ' · مفتوح ✓' : ' · ' + PRICE_CHAPTER + 'ج');
         return '<option value="' + k + '"' + (lvl === k ? ' selected' : '') + '>الفصل ' + k + ' — ' + esc(c.title) + ' (' + cnt + ')' + mark + '</option>';
       })).join('');
 
@@ -298,7 +298,7 @@
       }).join('') : '<p class="muted">مفيش تمرين بالكلمة دي في خطتك. جرّب كلمة تانية زي: تكرار، شرط، قائمة، دالة، أو غيّر الخطة.</p>',
       '</div>',
       hasFinanceYear(sget('qh.year', '')) ? financeCard() : '',
-      (FREE_ALL || isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>شرح سطر بسطر: الفصل بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">التجربة المجانية فيها كل الفصول بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. الفصل المفتوح بـ' + PRICE_CHAPTER + 'ج بيديك شرح كل سطر وبدون حد يومي في تمارين الفصل ده، والباقة الكاملة كل الفصول بـ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button id="buyBtn" class="teal">افتح فصل بـ' + PRICE_CHAPTER + 'ج</button><button id="bundleBtn" class="ghost">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>',
+      (FREE_TRIAL || isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>شرح سطر بسطر: الفصل بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">التجربة المجانية فيها كل الفصول بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. الفصل المفتوح بـ' + PRICE_CHAPTER + 'ج بيديك شرح كل سطر وبدون حد يومي في تمارين الفصل ده، والباقة الكاملة كل الفصول بـ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button id="buyBtn" class="teal">افتح فصل بـ' + PRICE_CHAPTER + 'ج</button><button id="bundleBtn" class="ghost">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
       '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلم</button></div></div>'
     ].join('');
@@ -393,7 +393,7 @@
     var ex = window.EXERCISES.filter(function (e) { return e.id === id; })[0];
     if (!ex) { view.innerHTML = '<div class="card"><h1>التمرين مش موجود</h1><p class="muted">ارجع للرئيسية واختار تمرين تاني.</p><button onclick="location.hash=\'#/home\'">الرئيسية</button></div>'; return; }
     var lockedLevel = false;
-    var outOfQuota = !chapterOpen(ex.lvl) && usageToday() >= FREE_DAILY_LIMIT;
+    var outOfQuota = (FREE_TRIAL || !chapterOpen(ex.lvl)) && usageToday() >= FREE_DAILY_LIMIT;
     var solved = sget('qh.solved.' + id, false);
 
     view.innerHTML = [
@@ -415,6 +415,10 @@
       return;
     }
     if (outOfQuota && !solved) {
+      if (FREE_TRIAL) {
+        stage.innerHTML = '<div class="lock"><h3>خلصت الـ' + FREE_DAILY_LIMIT + ' تمارين بتاعة النهاردة</h3><p class="muted">ارجع بكرة تكمل من غير حد. تمارين النهاردة خلصت خلاص.</p></div>';
+        return;
+      }
       stage.innerHTML = '<div class="lock"><h3>خلصت الـ' + FREE_DAILY_LIMIT + ' تمارين بتاعة النهاردة</h3><p class="muted">التجربة المجانية بتفتح ' + FREE_DAILY_LIMIT + ' تمارين في اليوم. الفصل المفتوح بـ' + PRICE_CHAPTER + 'ج تمارينه بدون حد يومي.</p><div class="row"><button class="teal" id="goAct2">افتح الفصل ده بـ' + PRICE_CHAPTER + 'ج</button><button class="ghost" id="goAct2b">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>';
       document.getElementById('goAct2').addEventListener('click', function () { sset('qh.actCh', ex.lvl); go('#/activate'); });
       document.getElementById('goAct2b').addEventListener('click', function () { go('#/activate-all'); });
@@ -423,13 +427,15 @@
 
     stage.innerHTML = '<div class="row" style="margin-top:14px"><button id="showSol">شوف الحل</button></div><div id="solBox"></div>';
     document.getElementById('showSol').addEventListener('click', function () {
-      if (!solved) { if (!chapterOpen(ex.lvl)) bumpUsage(); sset('qh.solved.' + id, true); addHistory(id); }
+      if (!solved) { if (FREE_TRIAL || !chapterOpen(ex.lvl)) bumpUsage(); sset('qh.solved.' + id, true); addHistory(id); }
       topStatus();
       var sol = '<h2 style="margin-top:18px">الحل</h2><pre>' + esc(ex.code) + '</pre>';
-      if (chapterOpen(ex.lvl)) {
+      if (chapterOpen(ex.lvl) && !FREE_TRIAL) {
         sol += '<h2>شرح سطر بسطر</h2><ol class="explain">' + ex.explain.map(function (p) {
           return '<li><code>' + esc(p[0]) + '</code><br>' + esc(p[1]) + '</li>';
         }).join('') + '</ol>';
+      } else if (FREE_TRIAL) {
+        sol += '<p class="muted">شرح سطر بسطر موجود في نسخة MOZA2027 المدفوعة.</p>';
       } else {
         sol += '<div class="lock"><h3>شرح سطر بسطر للفصل ده بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">الفصل اللي تفتحه بيفتح شرح كل سطر فيه، وبدون حد يومي في تمارينه. أو افتح كل الفصول مرة واحدة بالباقة ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button class="teal" id="goAct3">فعّل الفصل ده</button><button class="ghost" id="goAct3b">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>';
       }
@@ -509,6 +515,13 @@
       var phone = user ? user.phone : '';
       if (!digits(phone)) { err.hidden = false; err.textContent = 'سجّل رقم تليفونك الأول.'; return; }
       if (!normCode(val)) { err.hidden = false; err.textContent = 'اكتب الكود اللي وصلك على واتساب.'; return; }
+      if (normCode(val) === normCode(masterCode(phone))) {
+        unlocked.bundle = { code: masterCode(phone), at: Date.now(), master: true };
+        saveUnlocked(); topStatus();
+        toast('التطبيق اتفعّل بالكامل ✓');
+        go('#/home');
+        return;
+      }
       if (normCode(val) === normCode(makeCode(phone, 'all'))) {
         unlocked.bundle = { code: makeCode(phone, 'all'), at: Date.now() };
         saveUnlocked(); topStatus();
