@@ -63,7 +63,7 @@
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   function normCode(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   var API = 'https://kireo-codes.moza-moza11222.workers.dev';
-  function verifyCode(phone, code, cb) {
+  function verifyCode(phone, code, item, cb) {
     var xhr = new XMLHttpRequest();
     xhr.open('POST', API + '/verify', true);
     xhr.setRequestHeader('Content-Type', 'application/json');
@@ -77,7 +77,7 @@
       cb(new Error('net'), null);
     };
     xhr.onerror = function () { cb(new Error('net'), null); };
-    try { xhr.send(JSON.stringify({ phone: digits(phone), code: normCode(code) })); }
+    try { xhr.send(JSON.stringify({ phone: digits(phone), code: normCode(code), item: item || '' })); }
     catch (e) { cb(new Error('net'), null); }
   }
 
@@ -484,8 +484,8 @@
       '<label for="actSel">هتفتح إيه؟</label>',
       '<select id="actSel">' + actOptions(allMode, sel) + '</select>',
       '<div class="row" style="margin:10px 0 4px"><button class="ghost" id="waBtn">كلّم المعلم على واتساب</button></div>',
-      '<label for="code">الكود</label><input id="code" placeholder="QR-XXXX-XXXX" style="direction:ltr;text-align:left">',
-      '<p class="muted" style="margin-top:-4px">بعد ما تحوّل، هيوصلك الكود على واتساب — اكتبه هنا، الحروف الكبيرة والصغيرة زي بعض.</p>',
+      '<label for="code">الكود</label><input id="code" placeholder="Q1-XXXX-XXXX" style="direction:ltr;text-align:left">',
+      '<p class="muted" style="margin-top:-4px">بعد ما تحوّل، هيوصلك الكود على واتساب — اكتبه هنا، الحروف الكبيرة والصغيرة زي بعض. الكود بيشتغل مرة واحدة بس.</p>',
       '<div class="row" style="margin-top:14px"><button id="actBtn">تفعيل</button></div>',
       '<p class="err" id="errBox" hidden></p>',
       open ? '<p class="muted">المفتوح عندك: ' + esc(open) + '</p>' : '',
@@ -517,7 +517,9 @@
       err.hidden = true;
       btn.disabled = true;
       btn.textContent = 'بيتأكد...';
-      verifyCode(phone, val, function (e, d) {
+      var selVal = document.getElementById('actSel').value;
+      var itemKey = selVal === 'all' ? 'all' : ('ch' + curYear() + '-' + selVal);
+      verifyCode(phone, val, itemKey, function (e, d) {
         btn.disabled = false;
         btn.textContent = 'تفعيل';
         if (e) {
@@ -527,7 +529,9 @@
         }
         if (!d || !d.ok) {
           err.hidden = false;
-          err.textContent = 'الكود مش صح. اتأكد إنه متبعت على نفس رقم التليفون اللي سجلت بيه، وإنه كود الفصل اللي عايزه.';
+          err.textContent = (d && d.reason === 'code_used')
+            ? 'الكود ده اتستخدم قبل كده. كل كود بيشتغل مرة واحدة بس — لو انت اللي استخدمته ومحتاج تفعّل تاني، كلّم المعلم وهو هيبعتلك كود جديد.'
+            : 'الكود مش صح. اتأكد إنه متبعت على نفس رقم التليفون اللي سجلت بيه، وإنه كود الفصل اللي عايزه.';
           return;
         }
         if (d.kind === 'master' || d.kind === 'bundle') {
