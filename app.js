@@ -63,6 +63,7 @@
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   function normCode(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   var API = 'https://kireo-codes.moza-moza11222.workers.dev';
+  function openWa(url) { var w = null; try { w = window.open(url, '_blank'); } catch (e) { w = null; } if (!w) { location.href = url; } }
   function verifyCode(phone, code, item, cb) {
     var xhr = new XMLHttpRequest();
     xhr.open('POST', API + '/verify', true);
@@ -283,6 +284,7 @@
       '<select id="lvlSel">' + levelOpts + '</select>',
       '<div class="row" style="margin-top:10px"><button id="searchBtn">دوّر</button><button id="clearBtn" class="ghost">مسح</button><button id="planBtn" class="ghost">تغيير الخطة</button></div>',
       '</div>',
+      '<div class="card" style="padding:10px"><button id="waHomeBtn" class="teal" style="width:100%">كلّم المعلم على واتساب</button></div>',
       histEx.length ? '<div class="card"><h2>آخر تمارين فتحتها</h2><div class="grid">' +
         histEx.map(function (ex) { return '<button class="chip" data-ex="' + ex.id + '">' + esc(ex.title) + '<small>الفصل ' + ex.lvl + '</small></button>'; }).join('') +
         '</div></div>' : '',
@@ -302,6 +304,13 @@
     ].join('');
 
     var qi = document.getElementById('q');
+    var waHome = document.getElementById('waHomeBtn');
+    if (waHome) waHome.addEventListener('click', function () {
+      var lv = Number((document.getElementById('lvlSel') || {}).value) || 0;
+      var what = lv ? ('أكواد فصل ' + lv) : 'أكواد الفصول';
+      var who = user ? ('\nالاسم: ' + user.name + '\nالتليفون: ' + user.phone) : '';
+      openWa('https://wa.me/' + TEACHER_PHONE + '?text=' + encodeURIComponent('عايز ' + what + ' في تطبيق كيريو' + who));
+    });
     document.getElementById('searchBtn').addEventListener('click', function () { sset('qh.q', qi.value); route(); });
     qi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { sset('qh.q', qi.value); route(); } });
     document.getElementById('lvlSel').addEventListener('change', function (e) { sset('qh.lvl', Number(e.target.value)); route(); });
@@ -483,7 +492,7 @@
       '<p class="muted">اختار اللي عايزه، حوّل المبلغ للمعلم على فودافون كاش، وابعتله واتساب. وهو هيبعتلك الكود.</p>',
       '<label for="actSel">هتفتح إيه؟</label>',
       '<select id="actSel">' + actOptions(allMode, sel) + '</select>',
-      '<div class="row" style="margin:10px 0 4px"><button class="ghost" id="waBtn">كلّم المعلم على واتساب</button></div>',
+      '<div class="row" style="margin:10px 0 4px"><button class="teal" id="waBtn" style="width:100%">كلّم المعلم على واتساب</button></div>',
       '<label for="code">الكود</label><input id="code" placeholder="Q1-XXXX-XXXX" style="direction:ltr;text-align:left">',
       '<p class="muted" style="margin-top:-4px">بعد ما تحوّل، هيوصلك الكود على واتساب — اكتبه هنا، الحروف الكبيرة والصغيرة زي بعض. الكود بيشتغل مرة واحدة بس.</p>',
       '<div class="row" style="margin-top:14px"><button id="actBtn">تفعيل</button></div>',
@@ -500,12 +509,12 @@
       var who = user ? (user.name + '\nالتليفون: ' + user.phone) : '';
       var txt;
       if (v === 'all') {
-        txt = 'عايز أفعّل الباقة الكاملة (كل الفصول) بـ' + PRICE_BUNDLE + 'ج\nالاسم: ' + who + '\nهحوّل ' + PRICE_BUNDLE + 'ج على فودافون كاش.';
+        txt = 'عايز أكواد كل الفصول في تطبيق كيريو (الباقة الكاملة بـ' + PRICE_BUNDLE + 'ج)\nالاسم: ' + who + '\nهحوّل ' + PRICE_BUNDLE + 'ج على فودافون كاش.';
       } else {
         var c = chapterList().filter(function (x) { return String(x.n) === String(v); })[0];
-        txt = 'عايز أفعّل الفصل ' + v + (c ? ' — ' + c.title : '') + ' بـ' + PRICE_CHAPTER + 'ج\nالاسم: ' + who + '\nهحوّل ' + PRICE_CHAPTER + 'ج على فودافون كاش.';
+        txt = 'عايز أكواد فصل ' + v + ' في تطبيق كيريو' + (c ? ' (' + c.title + ')' : '') + '\nالاسم: ' + who + '\nهحوّل ' + PRICE_CHAPTER + 'ج على فودافون كاش.';
       }
-      window.open('https://wa.me/' + TEACHER_PHONE + '?text=' + encodeURIComponent(txt), '_blank');
+      openWa('https://wa.me/' + TEACHER_PHONE + '?text=' + encodeURIComponent(txt));
     });
     document.getElementById('actBtn').addEventListener('click', function () {
       var val = document.getElementById('code').value;
