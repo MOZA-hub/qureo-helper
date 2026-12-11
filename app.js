@@ -146,7 +146,7 @@
     if (!user && h !== '#/admin') { renderRegister(); return; }
     if (h === '#/register') return renderRegister(true);
     if (h === '#/setup') return renderSetup();
-    if (h === '#/finance') { if (sget('qh.year', '') !== 'bac') { location.hash = '#/home'; return renderHome(); } return renderFinance(); }
+    if (h === '#/finance') { if (!hasFinanceYear(sget('qh.year', ''))) { location.hash = '#/home'; return renderHome(); } return renderFinance(); }
     if (!sget('qh.year', '') || !Number(sget('qh.levels', 0))) return renderSetup();
     if (h === '#/activate') return renderActivate(false);
     if (h === '#/activate-all') return renderActivate(true);
@@ -292,7 +292,7 @@
           '<p class="ex-m">الفصل ' + ex.lvl + ' · ' + esc(ex.tags.slice(0, 3).join(' · ')) + '</p></button>';
       }).join('') : '<p class="muted">مفيش تمرين بالكلمة دي في خطتك. جرّب كلمة تانية زي: تكرار، شرط، قائمة، دالة، أو غيّر الخطة.</p>',
       '</div>',
-      (sget('qh.year', '') === 'bac') ? financeCard() : '',
+      hasFinanceYear(sget('qh.year', '')) ? financeCard() : '',
       (isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>شرح سطر بسطر: الفصل بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">التجربة المجانية فيها كل الفصول بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. الفصل المفتوح بـ' + PRICE_CHAPTER + 'ج بيديك شرح كل سطر وبدون حد يومي في تمارين الفصل ده، والباقة الكاملة كل الفصول بـ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button id="buyBtn" class="teal">افتح فصل بـ' + PRICE_CHAPTER + 'ج</button><button id="bundleBtn" class="ghost">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
       '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلم</button></div></div>'
@@ -320,6 +320,7 @@
     if (fin) fin.addEventListener('click', function () { go('#/finance'); });
   }
 
+  function hasFinanceYear(y) { return y === 'bac' || y === 'g11'; }
   function finDone() { return sget('qh.fin', {}); }
 
   function financeCard() {
