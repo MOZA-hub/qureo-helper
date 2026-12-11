@@ -10,7 +10,6 @@
   var FREE_MAX_LEVEL = 42;
   var YEARS = [
     { id: 'g10', name: 'أولى ثانوي' },
-    { id: 'g11', name: 'تانية ثانوي' },
     { id: 'bac', name: 'بكالوريا' }
   ];
   function yearName(id) { for (var i = 0; i < YEARS.length; i++) if (YEARS[i].id === id) return YEARS[i].name; return ''; }
@@ -21,7 +20,11 @@
     if (lvl <= 31) return ['g11', 'bac'];
     return ['bac'];
   }
-  function curYear() { return sget('qh.year', '') || 'g10'; }
+  function curYear() { var y = sget('qh.year', ''); return yearName(y) ? y : 'g10'; }
+  function fixYear() {
+    var y = sget('qh.year', '');
+    if (y && !yearName(y)) { sset('qh.year', ''); sset('qh.levels', 0); }
+  }
   function levelName(n) {
     var list = ((window.CHAPTERS || {})[curYear()]) || [];
     var lv = list.filter(function (x) { return x.n === n; })[0];
@@ -142,6 +145,7 @@
   }
   function route() {
     var h = location.hash || '#/home';
+    fixYear();
     topStatus();
     if (!user && h !== '#/admin') { renderRegister(); return; }
     if (h === '#/register') return renderRegister(true);
