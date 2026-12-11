@@ -33,8 +33,6 @@
     var old = (window.LEVELS || []).filter(function (x) { return x.n === n; })[0];
     return old ? old.name : 'الفصل ' + n;
   }
-  var ADMIN_PIN = '9045';
-  var SECRET = ['Qu', 're0', '-mz', '2o6'].join('');
 
   /* ---------- تخزين محلي ---------- */
   var mem = {};
@@ -63,16 +61,25 @@
     return h >>> 0;
   }
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  function makeCode(phone, key) {
-    var d = digits(phone).slice(-9);
-    var out = '';
-    for (var round = 0; round < 2; round++) {
-      var h = hash32(SECRET + '|' + d + '|' + (key || 'all') + '|' + round + '|' + (round ? 'x9' : 'k3'));
-      for (var i = 0; i < 4; i++) { out += ALPHA[h % ALPHA.length]; h = Math.floor(h / ALPHA.length) + 7; }
-    }
-    return 'QR-' + out.slice(0, 4) + '-' + out.slice(4, 8);
-  }
   function normCode(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  var API = 'https://kireo-codes.moza-moza11222.workers.dev';
+  function verifyCode(phone, code, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', API + '/verify', true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status === 200) {
+        var d = null;
+        try { d = JSON.parse(xhr.responseText); } catch (e) { d = null; }
+        if (d) { cb(null, d); return; }
+      }
+      cb(new Error('net'), null);
+    };
+    xhr.onerror = function () { cb(new Error('net'), null); };
+    try { xhr.send(JSON.stringify({ phone: digits(phone), code: normCode(code) })); }
+    catch (e) { cb(new Error('net'), null); }
+  }
 
   /* ---------- الحالة ---------- */
   var user = sget('qh.user', null);
@@ -81,7 +88,6 @@
   if (!unlocked || typeof unlocked !== 'object') unlocked = { chapters: {}, bundle: null };
   if (!unlocked.chapters) unlocked.chapters = {};
   function saveUnlocked() { sset('qh.unlocked', unlocked); }
-  function masterCode(phone) { return makeCode(phone, 'master'); }
   function hasBundle() { return !!unlocked.bundle; }
   function chapterOpen(n) { return FREE_TRIAL || hasBundle() || !!(unlocked.chapters && unlocked.chapters[curYear() + '-' + n]); }
   function isPaid() { return hasBundle() || Object.keys(unlocked.chapters).length > 0; }
@@ -93,13 +99,6 @@
     (window.EXERCISES || []).forEach(function (e) { if (e.year === y && !seen[e.lvl]) { seen[e.lvl] = 1; out.push({ n: e.lvl, title: levelName(e.lvl) }); } });
     out.sort(function (a, b) { return a.n - b.n; });
     return out;
-  }
-  function findChapterCode(phone, code) {
-    var list = chapterList();
-    for (var i = 0; i < list.length; i++) {
-      if (normCode(makeCode(phone, 'ch' + curYear() + '-' + list[i].n)) === normCode(code)) return list[i].n;
-    }
-    return 0;
   }
   function usageToday() { var u = sget('qh.usage', {}); return (u.date === today() ? u.count : 0); }
   function bumpUsage() {
@@ -149,14 +148,13 @@
     var h = location.hash || '#/home';
     fixYear();
     topStatus();
-    if (!user && h !== '#/admin') { renderRegister(); return; }
+    if (!user) { renderRegister(); return; }
     if (h === '#/register') return renderRegister(true);
     if (h === '#/setup') return renderSetup();
     if (h === '#/finance') { if (!hasFinanceYear(sget('qh.year', ''))) { location.hash = '#/home'; return renderHome(); } return renderFinance(); }
     if (!sget('qh.year', '') || !Number(sget('qh.levels', 0))) return renderSetup();
     if (h === '#/activate' || h === '#/activate-all') { if (FREE_TRIAL) return renderHome(); if (h === '#/activate-all') return renderActivate(true); return renderActivate(false); }
-    if (VARIANT === 'paid' && !isPaid() && !FREE_TRIAL && h !== '#/admin') return renderActivate();
-    if (h === '#/admin') { if (FREE_TRIAL) return renderHome(); return renderAdmin(); }
+    if (VARIANT === 'paid' && !isPaid() && !FREE_TRIAL) return renderActivate();
     if (h.indexOf('#/ex/') === 0) return renderExercise(h.slice(5));
     return renderHome();
   }
@@ -513,82 +511,43 @@
       var val = document.getElementById('code').value;
       var err = document.getElementById('errBox');
       var phone = user ? user.phone : '';
+      var btn = this;
       if (!digits(phone)) { err.hidden = false; err.textContent = 'سجّل رقم تليفونك الأول.'; return; }
       if (!normCode(val)) { err.hidden = false; err.textContent = 'اكتب الكود اللي وصلك على واتساب.'; return; }
-      if (normCode(val) === normCode(masterCode(phone))) {
-        unlocked.bundle = { code: masterCode(phone), at: Date.now(), master: true };
-        saveUnlocked(); topStatus();
-        toast('التطبيق اتفعّل بالكامل ✓');
-        go('#/home');
-        return;
-      }
-      if (normCode(val) === normCode(makeCode(phone, 'all'))) {
-        unlocked.bundle = { code: makeCode(phone, 'all'), at: Date.now() };
-        saveUnlocked(); topStatus();
-        toast('الباقة اتفعّلت ✓');
-        go('#/home');
-        return;
-      }
-      var n = findChapterCode(phone, val);
-      if (n) {
-        unlocked.chapters[curYear() + '-' + n] = { code: makeCode(phone, 'ch' + curYear() + '-' + n), at: Date.now() };
-        saveUnlocked(); topStatus();
-        toast('الفصل ' + n + ' اتفعّل ✓');
-        go('#/home');
-        return;
-      }
-      err.hidden = false;
-      err.textContent = 'الكود مش صح. اتأكد إنه متبعت على نفس رقم التليفون اللي سجلت بيه، وإنه كود الفصل اللي عايزه.';
-    });
-  }
-
-  function renderAdmin() {
-    var unlockedAdmin = sget('qh.admin', false);
-    if (!unlockedAdmin) {
-      view.innerHTML = '<div class="card"><h1>صفحة المعلم</h1><label for="pin">كود المعلم</label><input id="pin" inputmode="numeric" style="direction:ltr;text-align:left"><div class="row" style="margin-top:14px"><button id="pinBtn">دخول</button></div><p class="err" id="errBox" hidden></p></div>';
-      document.getElementById('pinBtn').addEventListener('click', function () {
-        if (document.getElementById('pin').value.trim() === ADMIN_PIN) { sset('qh.admin', true); renderAdmin(); }
-        else { var e = document.getElementById('errBox'); e.hidden = false; e.textContent = 'الكود غلط.'; }
+      err.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'بيتأكد...';
+      verifyCode(phone, val, function (e, d) {
+        btn.disabled = false;
+        btn.textContent = 'تفعيل';
+        if (e) {
+          err.hidden = false;
+          err.textContent = 'مش قادرين نتأكد من الكود دلوقتي. اتأكد إن فيه نت وجرّب تاني.';
+          return;
+        }
+        if (!d || !d.ok) {
+          err.hidden = false;
+          err.textContent = 'الكود مش صح. اتأكد إنه متبعت على نفس رقم التليفون اللي سجلت بيه، وإنه كود الفصل اللي عايزه.';
+          return;
+        }
+        if (d.kind === 'master' || d.kind === 'bundle') {
+          unlocked.bundle = { code: normCode(val), at: Date.now(), master: d.kind === 'master' };
+          saveUnlocked(); topStatus();
+          toast(d.kind === 'master' ? 'التطبيق اتفعّل بالكامل ✓' : 'الباقة اتفعّلت ✓');
+          go('#/home');
+          return;
+        }
+        if (d.kind === 'chapter') {
+          unlocked.chapters[(d.year || curYear()) + '-' + d.chapter] = { code: normCode(val), at: Date.now() };
+          saveUnlocked(); topStatus();
+          toast('الفصل ' + d.chapter + ' اتفعّل ✓');
+          go('#/home');
+          return;
+        }
+        err.hidden = false;
+        err.textContent = 'الكود مش صح.';
       });
-      return;
-    }
-    var students = sget('qh.students', []);
-    view.innerHTML = [
-      '<div class="card">',
-      '<h1>صفحة المعلم</h1>',
-      '<p class="muted">اختار الفصل أو الباقة، واكتب رقم تليفون الطالب، وهتلاقي الكود بتاعه. الكود مربوط بالرقم وباللي اخترته.</p>',
-      '<label for="admSel">الفصل أو الباقة</label>',
-      '<select id="admSel">' + actOptions(false, 0) + '</select>',
-      '<label for="ph">رقم تليفون الطالب</label><input id="ph" inputmode="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:left">',
-      '<div class="row" style="margin-top:12px"><button id="genBtn">طلّع الكود</button></div>',
-      '<div id="out"></div>',
-      '</div>',
-      '<div class="card">',
-      '<h2>الطلبة المسجلين على الجهاز ده</h2>',
-      students.length ? '<table><thead><tr><th>الاسم</th><th>التليفون</th><th>الجيميل</th></tr></thead><tbody>' +
-        students.map(function (s) { return '<tr><td>' + esc(s.name) + '</td><td style="direction:ltr;text-align:left">' + esc(s.phone) + '</td><td style="direction:ltr;text-align:left">' + esc(s.email) + '</td></tr>'; }).join('') +
-        '</tbody></table>' : '<p class="muted">مفيش طلبة متسجلين على الجهاز ده. التسجيل بيتحفظ على تليفون كل طالب، فمش بيظهر هنا. الطالب بيبعتلك بياناته واتساب من صفحته.</p>',
-      '</div>',
-      '<div class="row"><button class="ghost" onclick="location.hash=\'#/home\'">رجوع</button><button class="ghost" id="outBtn">خروج</button></div>'
-    ].join('');
-    document.getElementById('genBtn').addEventListener('click', function () {
-      var ph = document.getElementById('ph').value;
-      if (digits(ph).length < 10) { toast('رقم ناقص'); return; }
-      var v = document.getElementById('admSel').value;
-      var code, head, note;
-      if (v === 'all') {
-        code = makeCode(ph, 'all');
-        head = 'كود الباقة الكاملة';
-        note = 'يفتح كل الفصول على رقم ' + ph + '، وأي فصل جديد كمان. سعره ' + PRICE_BUNDLE + 'ج.';
-      } else {
-        var c = chapterList().filter(function (x) { return String(x.n) === String(v); })[0];
-        code = makeCode(ph, 'ch' + v);
-        head = 'كود الفصل ' + v + (c ? ' — ' + c.title : '');
-        note = 'يشتغل على رقم ' + ph + ' في الفصل ' + v + ' بس. سعره ' + PRICE_CHAPTER + 'ج.';
-      }
-      document.getElementById('out').innerHTML = '<div class="hintbox"><strong>' + esc(head) + ':</strong> <span style="direction:ltr;display:inline-block;font-family:monospace;font-size:18px">' + esc(code) + '</span><p class="muted" style="margin:6px 0 0">' + esc(note) + '</p></div>';
     });
-    document.getElementById('outBtn').addEventListener('click', function () { sdel('qh.admin'); route(); });
   }
 
   window.addEventListener('hashchange', route);
