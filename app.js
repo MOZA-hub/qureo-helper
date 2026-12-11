@@ -7,7 +7,7 @@
   var PAID_URL = window.QH_PAID_URL || 'paid.html';
   var FREE_URL = window.QH_FREE_URL || 'index.html';
   var TEACHER_PHONE = '201276840850';
-  var FREE_DAILY_LIMIT = 3;
+  var FREE_DAILY_LIMIT = 6;
   var FREE_MAX_LEVEL = 42;
   var YEARS = [
     { id: 'g10', name: 'أولى ثانوي' },
