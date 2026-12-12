@@ -445,7 +445,7 @@
           return '<li><code>' + esc(p[0]) + '</code><br>' + esc(p[1]) + '</li>';
         }).join('') + '</ol>';
       } else if (FREE_TRIAL) {
-        sol += '<p class="muted">شرح سطر بسطر موجود في نسخة MOZA2027 المدفوعة.</p>';
+        sol += '<p class="muted">شرح سطر بسطر موجود في نسخة Programmer Moza 2027 المدفوعة.</p>';
       } else {
         sol += '<div class="lock"><h3>شرح سطر بسطر للفصل ده بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">الفصل اللي تفتحه بيفتح شرح كل سطر فيه، وبدون حد يومي في تمارينه. أو افتح كل الفصول مرة واحدة بالباقة ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button class="teal" id="goAct3">فعّل الفصل ده</button><button class="ghost" id="goAct3b">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>';
       }
