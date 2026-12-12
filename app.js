@@ -152,6 +152,7 @@
     if (!user) { renderRegister(); return; }
     if (h === '#/register') return renderRegister(true);
     if (h === '#/setup') return renderSetup();
+    if (h.indexOf('#/q') === 0 && window.QH_Q && sget('qh.year', '') === 'bac' && (VARIANT === 'paid' || FREE_TRIAL) && (isPaid() || FREE_TRIAL)) return window.QH_Q.render(h, view);
     if (h === '#/finance') { if (!hasFinanceYear(sget('qh.year', ''))) { location.hash = '#/home'; return renderHome(); } return renderFinance(); }
     if (!sget('qh.year', '') || !Number(sget('qh.levels', 0))) return renderSetup();
     if (h === '#/activate' || h === '#/activate-all') { if (FREE_TRIAL) return renderHome(); if (h === '#/activate-all') return renderActivate(true); return renderActivate(false); }
@@ -297,6 +298,7 @@
           '<p class="ex-m">الفصل ' + ex.lvl + ' · ' + esc(ex.tags.slice(0, 3).join(' · ')) + '</p></button>';
       }).join('') : '<p class="muted">مفيش تمرين بالكلمة دي في خطتك. جرّب كلمة تانية زي: تكرار، شرط، قائمة، دالة، أو غيّر الخطة.</p>',
       '</div>',
+      (sget('qh.year', '') === 'bac' && VARIANT === 'paid' && window.QH_Q) ? window.QH_Q.card() : '',
       hasFinanceYear(sget('qh.year', '')) ? financeCard() : '',
       (FREE_TRIAL || isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>شرح سطر بسطر: الفصل بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">التجربة المجانية فيها كل الفصول بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. الفصل المفتوح بـ' + PRICE_CHAPTER + 'ج بيديك شرح كل سطر وبدون حد يومي في تمارين الفصل ده، والباقة الكاملة كل الفصول بـ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button id="buyBtn" class="teal">افتح فصل بـ' + PRICE_CHAPTER + 'ج</button><button id="bundleBtn" class="ghost">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
@@ -330,6 +332,7 @@
     });
     var fin = document.getElementById('finBtn');
     if (fin) fin.addEventListener('click', function () { go('#/finance'); });
+    var qb = document.getElementById('qBtn'); if (qb) qb.addEventListener('click', function () { go('#/q'); });
   }
 
   function hasFinanceYear(y) { return y === 'bac' || y === 'g11'; }
@@ -563,6 +566,7 @@
     });
   }
 
+  window.QH_API = { esc: esc, sget: sget, sset: sset, go: go };
   window.addEventListener('hashchange', route);
   window.__route = route;
   route();
