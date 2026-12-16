@@ -300,7 +300,7 @@
       '</div>',
       (sget('qh.year', '') === 'bac' && VARIANT === 'paid' && window.QH_Q) ? window.QH_Q.card() : '',
       hasFinanceYear(sget('qh.year', '')) ? financeCard() : '',
-      (FREE_TRIAL || isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>شرح سطر بسطر: الفصل بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">التجربة المجانية فيها كل الفصول بس 3 تمارين في اليوم ومن غير شرح سطر بسطر. الفصل المفتوح بـ' + PRICE_CHAPTER + 'ج بيديك شرح كل سطر وبدون حد يومي في تمارين الفصل ده، والباقة الكاملة كل الفصول بـ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button id="buyBtn" class="teal">افتح فصل بـ' + PRICE_CHAPTER + 'ج</button><button id="bundleBtn" class="ghost">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>',
+      (FREE_TRIAL || isPaid() || VARIANT === 'paid') ? '' : '<div class="lock"><h3>شرح سطر بسطر: الفصل بـ' + PRICE_CHAPTER + 'ج</h3><p class="muted">التجربة المجانية فيها كل الفصول بس ' + FREE_DAILY_LIMIT + ' تمارين في اليوم ومن غير شرح سطر بسطر. الفصل المفتوح بـ' + PRICE_CHAPTER + 'ج بيديك شرح كل سطر وبدون حد يومي في تمارين الفصل ده، والباقة الكاملة كل الفصول بـ' + PRICE_BUNDLE + 'ج.</p><div class="row"><button id="buyBtn" class="teal">افتح فصل بـ' + PRICE_CHAPTER + 'ج</button><button id="bundleBtn" class="ghost">الباقة ' + PRICE_BUNDLE + 'ج</button></div></div>',
       '<div class="card"><h2>بياناتك</h2><p class="muted">' + esc(user.name) + ' · ' + esc(user.phone) + ' · ' + esc(user.email) + '</p>' +
       '<div class="row"><button class="ghost" id="editBtn">تعديل</button><button class="ghost" id="sendBtn">ابعت بياناتي للمعلم</button></div></div>'
     ].join('');
