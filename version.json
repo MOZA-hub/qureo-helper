@@ -1,7 +1,7 @@
 {
-  "versionCode": 18,
-  "versionName": "1.1.7",
-  "apkUrl": "https://github.com/MOZA-hub/qureo-helper/releases/download/v1.1.7/Programmer-Moza-2027-1.1.7.apk",
-  "sha256": "763c96109b4655b923915f911b53a449efedae39ea63c1a1b3f53f0bf5e1c339",
-  "notes": "النسخة المدفوعة بقت تفتح على شاشة التفعيل بالكود. نزّل التحديث عشان تفضل على آخر إصدار."
+  "versionCode": 19,
+  "versionName": "1.1.8",
+  "apkUrl": "https://github.com/MOZA-hub/qureo-helper/releases/download/v1.1.8/Programmer-Moza-2027-1.1.8.apk",
+  "sha256": "db5b525b643654ac494051597c3ddbb9ae5c56c1fda080eb9e7385bdb5c5831e",
+  "notes": "شاشة التفعيل بقت تبدأ على الباقة، ومفيش كود سليم بيترفض بسبب القايمة. نزّل التحديث عشان تفضل على آخر إصدار."
 }
