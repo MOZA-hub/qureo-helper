@@ -1,7 +1,7 @@
 {
-  "versionCode": 16,
-  "versionName": "1.1.5",
-  "apkUrl": "https://github.com/MOZA-hub/qureo-helper/releases/download/v1.1.5/Programmer-Moza-2027-1.1.5.apk",
-  "sha256": "4f0bdbf33df2827dc72e2dd57ef74f9b9b0d7a246259f5b30b219755f892a8a5",
-  "notes": "نسخة أحدث من التطبيق. نزّلها عشان تفضل على آخر إصدار."
+  "versionCode": 17,
+  "versionName": "1.1.6",
+  "apkUrl": "https://github.com/MOZA-hub/qureo-helper/releases/download/v1.1.6/Programmer-Moza-2027-1.1.6.apk",
+  "sha256": "bbc5236944dc3aed73fc6a1847ff846295b9dbe272bc7972a2f36be44957d832",
+  "notes": "الباقة الكاملة بقت 150ج بدل 120ج. نزّل التحديث عشان تفضل على آخر إصدار."
 }
