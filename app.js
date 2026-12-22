@@ -84,7 +84,7 @@
 
   /* ---------- الحالة ---------- */
   var user = sget('qh.user', null);
-  var PRICE_CHAPTER = 5, PRICE_BUNDLE = 120;
+  var PRICE_CHAPTER = 5, PRICE_BUNDLE = 150;
   var unlocked = sget('qh.unlocked', null);
   if (!unlocked || typeof unlocked !== 'object') unlocked = { chapters: {}, bundle: null };
   if (!unlocked.chapters) unlocked.chapters = {};
