@@ -487,14 +487,16 @@
   }
   function renderActivate(allMode) {
     var list = chapterList();
-    var sel = Number(sget('qh.actCh', 0)) || (list.length ? list[0].n : 0);
+    var savedCh = Number(sget('qh.actCh', 0)) || 0;
+    var sel = savedCh || (list.length ? list[0].n : 0);
+    var pickAll = allMode || !savedCh;
     var open = openSummary();
     view.innerHTML = [
       '<div class="card">',
       '<h1>تفعيل: الفصل بـ' + PRICE_CHAPTER + 'ج أو الباقة بـ' + PRICE_BUNDLE + 'ج</h1>',
       '<p class="muted">اختار اللي عايزه، حوّل المبلغ للمعلم على فودافون كاش، وابعتله واتساب. وهو هيبعتلك الكود.</p>',
       '<label for="actSel">هتفتح إيه؟</label>',
-      '<select id="actSel">' + actOptions(allMode, sel) + '</select>',
+      '<select id="actSel">' + actOptions(pickAll, sel) + '</select>',
       '<div class="row" style="margin:10px 0 4px"><button class="teal" id="waBtn" style="width:100%">كلّم المعلم على واتساب</button></div>',
       '<label for="code">الكود</label><input id="code" placeholder="Q1-XXXX-XXXX" style="direction:ltr;text-align:left">',
       '<p class="muted" style="margin-top:-4px">بعد ما تحوّل، هيوصلك الكود على واتساب — اكتبه هنا، الحروف الكبيرة والصغيرة زي بعض. الكود بيشتغل مرة واحدة بس.</p>',
@@ -531,21 +533,9 @@
       btn.textContent = 'بيتأكد...';
       var selVal = document.getElementById('actSel').value;
       var itemKey = selVal === 'all' ? 'all' : ('ch' + curYear() + '-' + selVal);
-      verifyCode(phone, val, itemKey, function (e, d) {
-        btn.disabled = false;
-        btn.textContent = 'تفعيل';
-        if (e) {
-          err.hidden = false;
-          err.textContent = 'مش قادرين نتأكد من الكود دلوقتي. اتأكد إن فيه نت وجرّب تاني.';
-          return;
-        }
-        if (!d || !d.ok) {
-          err.hidden = false;
-          err.textContent = (d && d.reason === 'code_used')
-            ? 'الكود ده اتستخدم قبل كده. كل كود بيشتغل مرة واحدة بس — لو انت اللي استخدمته ومحتاج تفعّل تاني، كلّم المعلم وهو هيبعتلك كود جديد.'
-            : 'الكود مش صح. اتأكد إنه متبعت على نفس رقم التليفون اللي سجلت بيه، وإنه كود الفصل اللي عايزه.';
-          return;
-        }
+      function stopBtn() { btn.disabled = false; btn.textContent = 'تفعيل'; }
+      function applyOk(d) {
+        stopBtn();
         if (d.kind === 'master' || d.kind === 'bundle') {
           unlocked.bundle = { code: normCode(val), at: Date.now(), master: d.kind === 'master' };
           saveUnlocked(); topStatus();
@@ -562,7 +552,28 @@
         }
         err.hidden = false;
         err.textContent = 'الكود مش صح.';
-      });
+      }
+      function fail(d) {
+        stopBtn();
+        err.hidden = false;
+        err.textContent = (d && d.reason === 'code_used')
+          ? 'الكود ده اتستخدم قبل كده. كل كود بيشتغل مرة واحدة بس — لو انت اللي استخدمته ومحتاج تفعّل تاني، كلّم المعلم وهو هيبعتلك كود جديد.'
+          : 'الكود مش صح. اتأكد إنه متبعت على نفس رقم التليفون اللي سجلت بيه، وإنك مختار من القايمة اللي الكود بيفتحه: الفصل اللي عايزه أو «الباقة الكاملة».';
+      }
+      function ask(any) {
+        verifyCode(phone, val, any ? '' : itemKey, function (e, d) {
+          if (e) {
+            stopBtn();
+            err.hidden = false;
+            err.textContent = 'مش قادرين نتأكد من الكود دلوقتي. اتأكد إن فيه نت وجرّب تاني.';
+            return;
+          }
+          if (d && d.ok) { applyOk(d); return; }
+          if (!any && d && d.reason === 'wrong_code') { ask(true); return; }
+          fail(d);
+        });
+      }
+      ask(false);
     });
   }
 
